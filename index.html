@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoginDock — every login page, one click away</title>
+<meta name="description" content="Save the sign-in pages you use and reopen them in a click. Your browser's own password manager does the filling — LoginDock never sees or stores a password.">
+<link rel="canonical" href="https://annmax1983.com/extensions/logindock">
+<meta property="og:title" content="LoginDock — every login page, one click away">
+<meta property="og:description" content="Save the sign-in pages you use and reopen them in a click. No password storage, ever.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icons/icon128.png">
+<style>
+:root{
+  --accent:#4f46e5;--accent-2:#7c3aed;--bg:#f5f6fc;--surface:#fff;
+  --ink:#1b2033;--body:#4b5870;--muted:#71809b;--line:#e5e8f0;
+  --shadow:0 18px 45px rgba(27,32,51,.10);--shadow-soft:0 8px 24px rgba(27,32,51,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--body);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1100px,calc(100% - 44px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:750;font-size:16.5px;letter-spacing:-.015em}
+.brand img{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff}
+.nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:650}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--accent);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:14.5px;transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(79,70,229,.26)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.hero{position:relative;overflow:hidden;padding:74px 0 60px;background:
+  radial-gradient(720px 380px at 88% -10%, #ece9ff 0%, rgba(255,255,255,0) 70%),
+  radial-gradient(560px 320px at 4% 10%, #f2efff 0%, rgba(255,255,255,0) 72%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:18px 0 14px;color:var(--ink);font-size:clamp(34px,4.4vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:17.5px;line-height:1.6;max-width:33em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.hero-art{position:relative;display:flex;justify-content:center}
+.icon-card{width:250px;height:250px;display:grid;place-items:center;border-radius:52px;border:1px solid #fff;background:rgba(255,255,255,.75);box-shadow:var(--shadow);transform:rotate(-4deg)}
+.icon-card img{width:152px;height:152px;border-radius:34px}
+.art-glow{position:absolute;inset:auto -30px -40px -30px;height:240px;background:radial-gradient(60% 60% at 50% 50%,rgba(124,58,237,.16),rgba(255,255,255,0) 70%);z-index:-1}
+section{padding:56px 0}
+h2{color:var(--ink);font-size:clamp(23px,2.6vw,30px);letter-spacing:-.025em;font-weight:800;margin-bottom:10px}
+.sub{color:var(--body);max-width:46em;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-soft)}
+.card h3{color:var(--ink);font-size:15.5px;font-weight:750;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.card p{font-size:14px;line-height:1.6}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef0fe;color:var(--accent);flex:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.plan.pro{border-color:rgba(79,70,229,.35);box-shadow:0 18px 40px rgba(79,70,229,.12)}
+.plan .tag{display:inline-block;padding:3px 9px;border-radius:7px;background:#eef0fe;color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.plan.pro .tag{background:var(--accent);color:#fff}
+.plan h3{color:var(--ink);font-size:18px;margin:10px 0 4px;font-weight:800}
+.plan .price{color:var(--muted);font-size:13px;margin-bottom:14px}
+ul.list{list-style:none;display:grid;gap:9px;font-size:14px}
+ul.list li{position:relative;padding-left:22px}
+ul.list li::before{content:"";position:absolute;left:2px;top:.58em;width:7px;height:7px;border-radius:2px;background:var(--accent-2)}
+.check{display:grid;gap:12px}
+.check div{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.check b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f6fd;color:var(--ink);font-weight:700;font-size:13px}
+tr:last-child td{border-bottom:none}
+code{padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:#f4f6fb;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+footer{border-top:1px solid var(--line);background:#fff;padding:30px 0;margin-top:20px;font-size:13px;color:var(--muted)}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .nav a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><img src="icons/icon128.png" alt="LoginDock" width="32" height="32">LoginDock</a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#plans">Free &amp; Pro</a>
+      <a href="#privacy">Privacy</a>
+      <a href="privacy-policy.html">Policy</a>
+      <a class="btn btn-primary" style="height:38px;padding:0 15px;font-size:13.5px" href="https://annmax1983.com/extensions/logindock">Get LoginDock</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Chrome &amp; Edge · MV3</span>
+        <h1>Every login page,<br><em>one click away.</em></h1>
+        <p class="lede">Save the sign-in pages you actually use, then reopen them in a click — field focused, your browser's own password manager offering the login. LoginDock never sees or stores a password, because it never asks for one.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://annmax1983.com/extensions/logindock">Get LoginDock</a>
+          <a class="btn btn-secondary" href="https://annmax1983.com/pricing">See pricing</a>
+        </div>
+        <p class="note">Free for 5 entries, forever. No account to create.</p>
+      </div>
+      <div class="hero-art">
+        <span class="art-glow" aria-hidden="true"></span>
+        <div class="icon-card"><img src="icons/icon128.png" alt="LoginDock" width="132" height="132"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for the pages you sign in to</h2>
+      <p class="sub">Not another bookmark manager with folders to tidy. One short list, one click, and the browser does what it is already good at.</p>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="ico">1</span>Save in one click</h3>
+          <p>Capture the current page — title, icon, URL — from the popup, the right-click menu, or <code>Alt+Shift+D</code>.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ico">2</span>Open and focus</h3>
+          <p>Clicking an entry opens the page with the username field focused, so the saved-password dropdown lands where you expect it.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ico">3</span>Omnibox shortcut</h3>
+          <p>Type <code>ld</code> and a space in the address bar, then a site name. The entry opens without touching the mouse.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ico">4</span>Account memory</h3>
+          <p>Each entry remembers the username you last filled and shows it under the name. Passwords are never read.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ico">5</span>Auto-select (Pro)</h3>
+          <p>Sites that remember several logins: LoginDock picks the configured position, reads the username back, and retries if the list moved.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ico">6</span>JSON backup</h3>
+          <p>Export your entries and import them on another browser. Free, and not tied to a licence.</p>
+        </div>
+      </div>
+      <figure style="margin:34px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)">
+        <img src="screenshots/01-login-list.png" alt="The LoginDock popup open over a sign-in page" width="1280" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2>Free, and Pro when you need it</h2>
+      <p class="sub">Five entries is where a personal login list starts. The licence is for people who keep dozens, or who want the account picked for them.</p>
+      <div class="split">
+        <div class="plan">
+          <span class="tag">Free</span>
+          <h3>Everything local</h3>
+          <p class="price">5 entries · unlimited opens</p>
+          <ul class="list">
+            <li>Save from the popup, the menu or the shortcut</li>
+            <li>Open with the login field focused</li>
+            <li>Omnibox quick open</li>
+            <li>Reuse an already-open tab</li>
+            <li>Search, rename, delete with confirmation</li>
+            <li>Duplicate protection</li>
+            <li>Account memory</li>
+            <li>JSON export and import</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <span class="tag">Pro</span>
+          <h3>For a long list</h3>
+          <p class="price">One-time licence · two browsers</p>
+          <ul class="list">
+            <li>Unlimited entries</li>
+            <li>Auto-select account, with username readback</li>
+            <li>One click on “I'm not a robot” checkboxes</li>
+            <li>Cross-device sync of entries</li>
+            <li>Everything in Free</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://annmax1983.com/checkout?plugin=logindock">Unlock Pro</a>
+        <a class="btn btn-secondary" href="https://annmax1983.com/pricing">Compare all tools</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Your passwords stay in the browser</h2>
+      <p class="sub">LoginDock is a list of addresses. The filling is done by the password manager you already trust.</p>
+      <div class="split" style="align-items:start">
+        <div class="check">
+          <div><span class="ico">✓</span><span><b>No password storage.</b> Nothing LoginDock keeps can log anyone in: title, URL, icon address, account position and the username you used last.</span></div>
+          <div><span class="ico">✓</span><span><b>No blanket page access.</b> Site access is asked for one origin at a time, the first time you open an entry there.</span></div>
+          <div><span class="ico">✓</span><span><b>No analytics.</b> No telemetry, no advertising identifiers, no session recordings.</span></div>
+          <div><span class="ico">✓</span><span><b>You always click Sign in.</b> LoginDock never submits a login form.</span></div>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>storage</code></td><td>Entries and settings on this device</td></tr>
+                <tr><td><code>contextMenus</code></td><td>The right-click save item</td></tr>
+                <tr><td><code>scripting</code>, <code>activeTab</code></td><td>Injecting the assist script on demand</td></tr>
+                <tr><td>Per-site access</td><td>Asked when you first open an entry on a site</td></tr>
+                <tr><td><code>debugger</code> (optional)</td><td>Pro account auto-select and verification click</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:14px">Full detail in the <a href="privacy-policy.html">privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 AnnMax · LoginDock</span>
+    <span>
+      <a href="https://annmax1983.com/extensions/logindock">Product page</a> ·
+      <a href="privacy-policy.html">Privacy policy</a> ·
+      <a href="https://annmax1983.com/privacy">Site privacy</a> ·
+      <a href="mailto:support@annmax1983.com">support@annmax1983.com</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
