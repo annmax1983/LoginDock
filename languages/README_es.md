@@ -11,7 +11,7 @@ Un gestor de marcadores para páginas de inicio de sesión. Guarda cualquier pá
 - **Apertura rápida desde la barra de direcciones** —— escribe `ld` + espacio y luego el nombre del sitio.
 - **Reutilizar pestaña abierta** —— opcional: al abrir una entrada se recarga su pestaña existente en lugar de abrir una nueva.
 - **Exportar / importar** —— copia tus entradas como JSON y restáuralas en cualquier navegador (gratis).
-- **Pro: selección automática de cuenta** —— ratón y teclado simulados eligen tu cuenta del desplegable nativo (Chrome/Edge, permiso opcional de depurador). Con calibración por relectura: verifica el usuario elegido y prueba la siguiente posición si el orden del desplegable cambió.
+- **Pro: selección automática de cuenta** —— ratón y teclado simulados eligen tu cuenta del desplegable nativo (Chrome/Edge, el permiso de depurador se declara al instalar). Con calibración por relectura: verifica el usuario elegido y prueba la siguiente posición si el orden del desplegable cambió.
 - **Pro: clic de verificación humana** —— un clic de mejor esfuerzo en casillas tipo «No soy un robot». Nunca resuelve CAPTCHAs de imagen.
 - **Pro: sincronización entre dispositivos** —— las entradas se mantienen iguales entre dispositivos mediante el almacenamiento de sincronización de tu cuenta del navegador. Solo entradas, nunca contraseñas.
 - **Iniciar sesión lo pulsas tú** —— LoginDock nunca envía el formulario por ti.
@@ -54,11 +54,11 @@ Una clave de licencia activa dos navegadores. Quitar la licencia libera la plaza
 | `contextMenus` | La acción «Guardar esta página de inicio en LoginDock» del menú contextual |
 | `scripting` + `activeTab` | Inyectar el script de ayuda en la página que guardas y en la que abres desde una entrada |
 | Acceso por sitio (opcional) | Se pide para un sitio cada vez, la primera vez que abres una entrada ahí; nunca hay acceso a todos los sitios |
-| `debugger` (opcional) | La selección automática y el clic de verificación Pro necesitan eventos de entrada reales; se solicita solo al activar esas funciones. Aparece un breve aviso de «depuración» mientras se ejecutan. Solo Chrome/Edge. |
+| `debugger` | La selección automática y el clic de verificación Pro necesitan eventos de entrada reales, que solo entrega la interfaz de depuración del navegador. Se declara al instalar; solo se conecta a una pestaña durante la selección y se desconecta al terminar, con un breve aviso de «depuración» mientras tanto. Solo Chrome/Edge. |
 
 ## Navegadores compatibles
 
-Chrome y Edge (Manifest V3, Chrome 116+). Soporte para Firefox previsto; las funciones opcionales de depurador son solo Chromium por diseño.
+Chrome y Edge (Manifest V3, Chrome 116+). Soporte para Firefox previsto; las funciones de depurador son solo Chromium por diseño.
 
 ## Desarrollo
 

@@ -3,242 +3,538 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LoginDock — every login page, one click away</title>
-<meta name="description" content="Save the sign-in pages you use and reopen them in a click. Your browser's own password manager does the filling — LoginDock never sees or stores a password.">
-<link rel="canonical" href="https://annmax1983.com/extensions/logindock">
-<meta property="og:title" content="LoginDock — every login page, one click away">
-<meta property="og:description" content="Save the sign-in pages you use and reopen them in a click. No password storage, ever.">
-<meta property="og:type" content="website">
+<title>LoginDock — Every login page, one click away.</title>
+<meta name="description" content="Save the sign-in pages you use and reopen them in a click — field focused, your browser's own password manager offering the login. LoginDock never sees or sto">
 <link rel="icon" href="icons/icon128.png">
 <style>
 :root{
-  --accent:#4f46e5;--accent-2:#7c3aed;--bg:#f5f6fc;--surface:#fff;
-  --ink:#1b2033;--body:#4b5870;--muted:#71809b;--line:#e5e8f0;
-  --shadow:0 18px 45px rgba(27,32,51,.10);--shadow-soft:0 8px 24px rgba(27,32,51,.06);
+  --accent:#e5484d;
+  --accent-2:#8f1d22;
+  --bg:#fcf8f8;
+  --surface:#ffffff;
+  --ink:#2a2023;
+  --body:#5c565a;
+  --muted:#8d878c;
+  --line:#eee2e3;
+  --tint:#fdf1f1;
+  --tint:color-mix(in srgb, var(--accent) 8%, #ffffff);
+  --tint-strong:#fbe4e4;
+  --tint-strong:color-mix(in srgb, var(--accent) 14%, #ffffff);
+  --shadow:0 18px 45px rgba(42,32,35,.10);
+  --shadow-soft:0 8px 24px rgba(42,32,35,.06);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{background:var(--bg);color:var(--body);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;
+  color:var(--body);
+  background:radial-gradient(900px 420px at 100% -8%, color-mix(in srgb, var(--accent-2) 12%, #ffffff) 0%, rgba(255,255,255,0) 70%), var(--bg);
+  font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
 img{display:block;max-width:100%}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{width:min(1100px,calc(100% - 44px));margin:0 auto}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar-inner{display:flex;align-items:center;gap:12px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:750;font-size:16.5px;letter-spacing:-.015em}
-.brand img{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff}
-.nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:650}
-.nav a{color:var(--muted)}
-.nav a:hover{color:var(--accent);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:14.5px;transition:transform .16s ease,box-shadow .16s ease}
+button,select{font:inherit}
+[hidden]{display:none !important}
+::selection{background:color-mix(in srgb, var(--accent) 22%, #ffffff);color:var(--ink)}
+:focus-visible{outline:2px solid color-mix(in srgb, var(--accent) 55%, #ffffff);outline-offset:3px}
+.wrap{width:min(1120px, calc(100% - 40px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:16px;font-weight:750;letter-spacing:-.015em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.nav-links{display:flex;align-items:center;gap:20px;margin-left:auto;font-size:13.5px;font-weight:650}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--accent);text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.nav-links + .top-actions{margin-left:0}
+.lang{
+  appearance:none;-webkit-appearance:none;
+  border:1px solid var(--line);
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d878c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:12px;
+  color:var(--ink);
+  border-radius:10px;
+  padding:9px 32px 9px 11px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  max-width:150px;
+}
+.lang:hover{border-color:color-mix(in srgb, var(--accent) 26%, var(--line))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:14.5px;line-height:1.2;transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease}
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(79,70,229,.26)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px color-mix(in srgb, var(--accent) 26%, transparent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 90%, var(--ink));box-shadow:0 15px 30px color-mix(in srgb, var(--accent) 30%, transparent)}
 .btn-secondary{background:#fff;color:var(--ink);border-color:var(--line)}
-.hero{position:relative;overflow:hidden;padding:74px 0 60px;background:
-  radial-gradient(720px 380px at 88% -10%, #ece9ff 0%, rgba(255,255,255,0) 70%),
-  radial-gradient(560px 320px at 4% 10%, #f2efff 0%, rgba(255,255,255,0) 72%)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-h1{margin:18px 0 14px;color:var(--ink);font-size:clamp(34px,4.4vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
-h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:17.5px;line-height:1.6;max-width:33em}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.note{margin-top:14px;font-size:12.5px;color:var(--muted)}
-.hero-art{position:relative;display:flex;justify-content:center}
-.icon-card{width:250px;height:250px;display:grid;place-items:center;border-radius:52px;border:1px solid #fff;background:rgba(255,255,255,.75);box-shadow:var(--shadow);transform:rotate(-4deg)}
-.icon-card img{width:152px;height:152px;border-radius:34px}
-.art-glow{position:absolute;inset:auto -30px -40px -30px;height:240px;background:radial-gradient(60% 60% at 50% 50%,rgba(124,58,237,.16),rgba(255,255,255,0) 70%);z-index:-1}
-section{padding:56px 0}
-h2{color:var(--ink);font-size:clamp(23px,2.6vw,30px);letter-spacing:-.025em;font-weight:800;margin-bottom:10px}
-.sub{color:var(--body);max-width:46em;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-soft)}
-.card h3{color:var(--ink);font-size:15.5px;font-weight:750;margin-bottom:7px;display:flex;align-items:center;gap:9px}
-.card p{font-size:14px;line-height:1.6}
-.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef0fe;color:var(--accent);flex:none}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
-.plan.pro{border-color:rgba(79,70,229,.35);box-shadow:0 18px 40px rgba(79,70,229,.12)}
-.plan .tag{display:inline-block;padding:3px 9px;border-radius:7px;background:#eef0fe;color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.plan.pro .tag{background:var(--accent);color:#fff}
-.plan h3{color:var(--ink);font-size:18px;margin:10px 0 4px;font-weight:800}
-.plan .price{color:var(--muted);font-size:13px;margin-bottom:14px}
-ul.list{list-style:none;display:grid;gap:9px;font-size:14px}
-ul.list li{position:relative;padding-left:22px}
-ul.list li::before{content:"";position:absolute;left:2px;top:.58em;width:7px;height:7px;border-radius:2px;background:var(--accent-2)}
-.check{display:grid;gap:12px}
-.check div{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
-.check b{color:var(--ink)}
-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
-th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f4f6fd;color:var(--ink);font-weight:700;font-size:13px}
-tr:last-child td{border-bottom:none}
-code{padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:#f4f6fb;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-footer{border-top:1px solid var(--line);background:#fff;padding:30px 0;margin-top:20px;font-size:13px;color:var(--muted)}
-footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer a{color:var(--muted)}
-@media (max-width:880px){
-  .hero-grid{grid-template-columns:1fr;gap:34px}
-  .grid{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
-  .hero-art{order:-1}
-  .nav a:not(.btn){display:none}
+.btn-secondary:hover{border-color:color-mix(in srgb, var(--accent) 28%, var(--line))}
+.site-footer{margin-top:48px;border-top:1px solid var(--line);background:rgba(255,255,255,.8);padding:32px 0}
+.footer-inner{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.footer-brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:14px;font-weight:700}
+.footer-brand img{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.footer-brand .copy{display:block;color:var(--muted);font-size:12px;font-weight:500;line-height:1.4;margin-top:1px}
+.footer-links{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;font-size:13px;font-weight:600}
+.footer-links a{color:var(--muted)}
+.footer-links a:hover{color:var(--accent);text-decoration:none}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .topbar-inner{height:62px}
+  .wrap{width:calc(100% - 32px)}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  .lang{max-width:124px}
+  .site-footer{padding:26px 0}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+
+.hero{position:relative;overflow:hidden;padding:66px 0 44px}
+.hero::before{content:"";position:absolute;right:-160px;top:-220px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--accent-2) 20%, rgba(255,255,255,0)) 0%, rgba(255,255,255,0) 68%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);gap:54px;align-items:center}
+.hero-copy{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb, var(--accent) 22%, var(--line));background:color-mix(in srgb, var(--accent) 7%, #ffffff);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{margin:16px 0 14px;color:var(--ink);font-size:clamp(36px,4.9vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:800;overflow-wrap:anywhere}
+.tagline{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+.tagline span{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.8);color:var(--muted);font-size:12.5px;font-weight:650}
+.lead{max-width:680px;margin:0 0 22px;color:var(--body);font-size:17px;line-height:1.72}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:650}
+.badge svg{color:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.micro{margin:16px 0 0;color:var(--muted);font-size:12.5px;font-weight:550}
+.app-card{position:relative;overflow:hidden;padding:32px 28px 24px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#ffffff 0%, color-mix(in srgb, var(--accent) 7%, #ffffff) 100%);box-shadow:var(--shadow);text-align:center}
+.app-card-glow{position:absolute;width:220px;height:220px;left:50%;top:-120px;transform:translateX(-50%);border-radius:50%;background:color-mix(in srgb, var(--accent-2) 20%, rgba(255,255,255,0));filter:blur(8px)}
+.app-icon{position:relative;width:108px;height:108px;margin:6px auto 18px;padding:11px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 30px rgba(42,32,35,.14)}
+.app-icon img{width:100%;height:100%;object-fit:contain;border-radius:18px}
+.app-name{position:relative;color:var(--ink);font-size:23px;font-weight:800;letter-spacing:-.02em}
+.app-sub{position:relative;margin:4px 0 20px;color:var(--muted);font-size:12.5px;font-weight:600}
+.app-points{position:relative;display:grid;gap:8px;text-align:left}
+.app-points div{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);color:var(--body);font-size:13px;line-height:1.45}
+.app-points svg{flex:none;margin-top:2px;color:var(--accent)}
+.app-footer{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:650}
+.app-footer svg{color:var(--accent)}
+.block{padding:56px 0}
+.section-head{max-width:720px;margin:0 0 26px}
+.kicker{margin:0 0 9px;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.section-head h2,.support-copy h2{margin:0 0 10px;color:var(--ink);font-size:clamp(27px,3.2vw,37px);line-height:1.15;letter-spacing:-.025em;font-weight:800}
+.section-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.feature{padding:21px 21px 23px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft);transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease}
+.feature:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 22%, var(--line));box-shadow:0 14px 32px rgba(42,32,35,.09)}
+.feature .num{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;margin-bottom:13px;border-radius:10px;background:var(--tint);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.04em}
+.feature p{margin:0;color:var(--body);font-size:14px;line-height:1.66}
+.more-panel{margin-top:15px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft)}
+.more-panel h3{margin:0 0 13px;color:var(--ink);font-size:13.5px;font-weight:750}
+.more-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin:0;padding:0;list-style:none}
+.more-list li{position:relative;padding-left:19px;color:var(--body);font-size:13.5px;line-height:1.55}
+.more-list li::before{content:"";position:absolute;left:1px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--accent-2)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{padding:26px 27px;border:1px solid var(--line);border-radius:21px;background:#fff;box-shadow:var(--shadow-soft)}
+.plan.premium{border-color:color-mix(in srgb, var(--accent) 25%, var(--line));background:linear-gradient(160deg,#ffffff 0%, color-mix(in srgb, var(--accent) 8%, #ffffff) 100%);box-shadow:var(--shadow)}
+.plan-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.plan-top h3{margin:0;color:var(--ink);font-size:20px;font-weight:780;letter-spacing:-.02em}
+.plan-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px}
+.plan-mark.free{background:var(--tint);color:var(--accent)}
+.plan-mark.premium{background:var(--accent);color:#fff}
+.plan p{margin:0;color:var(--body);font-size:14.5px;line-height:1.72}
+.plan-note{margin-top:15px;padding:14px 17px;border:1px solid color-mix(in srgb, var(--accent) 16%, var(--line));border-radius:13px;background:var(--tint);color:var(--body);font-size:13px;line-height:1.65}
+.privacy-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:34px;align-items:center;padding:42px 44px;border:1px solid color-mix(in srgb, var(--accent) 16%, var(--line));border-radius:28px;background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, #ffffff) 0%, #ffffff 62%, color-mix(in srgb, var(--accent-2) 12%, #ffffff) 100%);box-shadow:var(--shadow)}
+.panel-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:15px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--accent);box-shadow:var(--shadow-soft)}
+.privacy-panel h2{margin:0 0 10px;color:var(--ink);font-size:clamp(26px,3vw,35px);line-height:1.15;letter-spacing:-.025em;font-weight:800}
+.panel-lead{max-width:620px;margin:0 0 18px;color:var(--body);font-size:15px;line-height:1.7}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.point{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.78);color:var(--ink);font-size:12.5px;font-weight:650}
+.point svg{color:var(--accent)}
+.text-link{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:13.5px;font-weight:750}
+.text-link:hover{text-decoration:none;gap:10px}
+.privacy-visual{position:relative;min-height:250px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb, var(--accent) 20%, #ffffff)}
+.ring.one{width:190px;height:190px}
+.ring.two{width:260px;height:260px;opacity:.58}
+.ring.three{width:320px;height:320px;opacity:.32}
+.lock-badge{position:relative;display:grid;place-items:center;width:88px;height:88px;border-radius:26px;background:#fff;border:1px solid var(--line);color:var(--accent);box-shadow:var(--shadow)}
+.lock-badge svg{width:36px;height:36px}
+.support-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:34px;align-items:center;padding:40px 44px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:var(--shadow-soft)}
+.support-copy .kicker{margin-bottom:10px}
+.support-copy p{max-width:640px;margin:0 0 12px;color:var(--body);font-size:14.5px;line-height:1.75}
+.support-copy p:last-of-type{margin-bottom:16px}
+.disclaimer{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.kofi{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 22px;border:1px solid color-mix(in srgb, var(--accent) 16%, var(--line));border-radius:20px;background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, #ffffff) 0%, #ffffff 100%);text-align:center}
+.kofi-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--accent);box-shadow:var(--shadow-soft)}
+.kofi p{margin:0;color:var(--body);font-size:13px;line-height:1.6}
+.kofi-btn{width:100%}
+.kofi-note{margin:0;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .app-card{max-width:460px;margin:0 auto;width:100%}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .privacy-panel,.support-card{grid-template-columns:1fr;gap:26px}
+  .privacy-visual{min-height:210px}
+}
+@media (max-width:760px){
+  .hero{padding:44px 0 30px}
+  .hero h1{font-size:clamp(33px,9vw,46px)}
+  .lead{font-size:16px}
+  .block{padding:42px 0}
+  .feature-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .more-list{grid-template-columns:1fr}
+  .privacy-panel,.support-card{padding:28px 22px;border-radius:22px}
+  .privacy-visual{display:none}
+  .cta-row .btn{flex:1 1 auto}
 }
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top"><img src="icons/icon128.png" alt="LoginDock" width="32" height="32">LoginDock</a>
-    <nav class="nav">
-      <a href="#features">Features</a>
-      <a href="#plans">Free &amp; Pro</a>
-      <a href="#privacy">Privacy</a>
-      <a href="privacy-policy.html">Policy</a>
-      <a class="btn btn-primary" style="height:38px;padding:0 15px;font-size:13.5px" href="https://annmax1983.com/extensions/logindock">Get LoginDock</a>
+    <a class="brand" href="index.html"><img src="icons/icon128.png" alt="" width="32" height="32"><span>LoginDock</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features" id="i-nav-features">Features</a>
+      <a href="#plans" id="i-nav-plans">Free &amp; Pro</a>
+      <a href="#privacy" id="i-nav-privacy">Privacy</a>
+      <a href="#support" id="i-nav-support">Support</a>
     </nav>
+    <div class="top-actions">
+      <select class="lang" id="i-lang" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select>
+    </div>
   </div>
 </header>
-
-<main id="top">
+<main>
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <span class="badge">Chrome &amp; Edge · MV3</span>
-        <h1>Every login page,<br><em>one click away.</em></h1>
-        <p class="lede">Save the sign-in pages you actually use, then reopen them in a click — field focused, your browser's own password manager offering the login. LoginDock never sees or stores a password, because it never asks for one.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="https://annmax1983.com/extensions/logindock">Get LoginDock</a>
-          <a class="btn btn-secondary" href="https://annmax1983.com/pricing">See pricing</a>
+      <div class="hero-copy">
+        <span class="eyebrow" id="i-eyebrow">Chrome &amp; Edge · MV3</span>
+        <h1 id="i-h1">Every login page, one click away.</h1>
+        <div class="tagline" id="i-tagline"><span>No password storage, ever</span></span></div>
+        <p class="lead" id="i-intro">Save the sign-in pages you use and reopen them in a click — field focused, your browser's own password manager offering the login. LoginDock never sees or stores a password, because it never asks for one.</p>
+        <div class="badges" id="i-badges"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></svg>Runs locally</span><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 9 4.5 9 7a11.7 11.7 0 0 1-2.3 3.6"/><path d="M6.2 6.2C4.2 7.7 3 9.7 3 12c0 2.5 4 7 9 7a11 11 0 0 0 4.2-.8"/></svg>No tracking</span><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Chrome &amp; Edge</span></svg>Runs locally</span><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 9 4.5 9 7a11.7 11.7 0 0 1-2.3 3.6"/><path d="M6.2 6.2C4.2 7.7 3 9.7 3 12c0 2.5 4 7 9 7a11 11 0 0 0 4.2-.8"/></svg>No tracking</span><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Chrome &amp; Edge</span></div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://annmax1983.com/extensions/logindock" target="_blank" rel="noopener"><span id="i-get-label">Get LoginDock</span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-secondary" href="privacy-policy.html"><span id="i-privacy-label">Privacy policy</span></a>
         </div>
-        <p class="note">Free for 5 entries, forever. No account to create.</p>
+        <p class="micro" id="i-micro">Free + Pro · Chrome &amp; Edge</p>
       </div>
-      <div class="hero-art">
-        <span class="art-glow" aria-hidden="true"></span>
-        <div class="icon-card"><img src="icons/icon128.png" alt="LoginDock" width="132" height="132"></div>
+      <aside class="app-card" aria-label="LoginDock">
+        <div class="app-card-glow" aria-hidden="true"></div>
+        <div class="app-icon"><img src="icons/icon128.png" alt="LoginDock icon" width="108" height="108"></div>
+        <div class="app-name" id="i-app-name">LoginDock</div>
+        <div class="app-sub" id="i-app-sub">Free + Pro</div>
+        <div class="app-points" id="i-app-points"><div><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>No password storage</span></div><div><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>No blanket page access</span></div><div><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>No analytics</span></div></svg><span>Local recordings</span></div><div><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>No account</span></div><div><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Optional licence</span></div></div>
+        <div class="app-footer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span id="i-app-browsers">Chrome &amp; Edge</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01</p>
+        <h2 id="i-feat-title">Built for the pages you sign in to</h2>
+        <p id="i-feat-lead">Not another bookmark manager with folders to tidy. One short list, one click, and the browser does what it is already good at.</p>
+      </div>
+      <div class="feature-grid" id="i-features"><article class="feature"><span class="num">01</span><p>Save in one click — capture the current page (title, icon, URL) from the popup, the right-click menu, or Alt+Shift+D.</p></article><article class="feature"><span class="num">02</span><p>Open and focus — clicking an entry opens the page with the username field focused, so the saved-password dropdown lands where you expect it.</p></article><article class="feature"><span class="num">03</span><p>Omnibox shortcut — type ld and a space in the address bar, then a site name; the entry opens without touching the mouse.</p></article><article class="feature"><span class="num">04</span><p>Account memory — each entry remembers the username you last filled and shows it under the name. Passwords are never read.</p></article><article class="feature"><span class="num">05</span><p>Auto-select (Pro) — for sites with several logins, LoginDock picks the configured position, reads the username back, and retries if the list moved.</p></article><article class="feature"><span class="num">06</span><p>JSON backup — export your entries and import them on another browser. Free, and not tied to a licence.</p></article></span><p>Records the audio of one tab. Other tabs, system sounds and microphone input stay out of the file.</p></article>
+<article class="feature"><span class="num">02</span><p>The tab keeps playing out loud while it records, so you can follow what you are capturing.</p></article>
+<article class="feature"><span class="num">03</span><p>Constant memory: audio is encoded in one-second blocks and written to disk as it arrives, so length is limited by free disk space, not RAM.</p></article>
+<article class="feature"><span class="num">04</span><p>MP3 at 128 or 64 kbps, or uncompressed WAV when the samples have to stay untouched.</p></article>
+<article class="feature"><span class="num">05</span><p>Auto-save: the finished file downloads to Downloads/TabTape/ and is kept in the built-in library.</p></article>
+<article class="feature"><span class="num">06</span><p>Crash-safe: if the browser closes mid-recording, the library offers to recover what already reached disk.</p></article>
+      </div>
+      <div class="more-panel" id="i-more-panel">
+        <h3 id="i-more-title">Also included</h3>
+        <ul class="more-list" id="i-more"><li>Reuse an already-open tab — optionally refresh an existing tab instead of opening a new one.</li><li>Search, rename and delete entries, with confirmation on delete.</li><li>Duplicate protection — the same sign-in page is never saved twice.</li><li>One click on “I’m not a robot” checkboxes (Pro) — best-effort, and never image CAPTCHAs.</li><li>Cross-device sync of entries (Pro) — via your browser account, entries only, never passwords.</li><li>You always click Sign in — LoginDock never submits a login form, and per-site access is asked for one origin at a time.</li></li>
+<li>Trim without re-encoding (Pro): WAV is cut at byte offsets, MP3 at frame boundaries, so the export is the same audio, just shorter.</li>
+<li>Library: play, download, rename and delete recordings, see storage used, and find them by the source page title and URL.</li>
+<li>Keyboard control: Alt+Shift+R starts and stops.</li>
+<li>Six interface languages: English, 中文, 日本語, Deutsch, Español, Français.</li>
+<li>Free covers 20 minutes per recording. Nothing expires, no feature is taken away, and your files carry no watermark.</li></ul>
       </div>
     </div>
   </section>
 
-  <section id="features">
+  <section class="block" id="plans">
     <div class="wrap">
-      <h2>Built for the pages you sign in to</h2>
-      <p class="sub">Not another bookmark manager with folders to tidy. One short list, one click, and the browser does what it is already good at.</p>
-      <div class="grid">
-        <div class="card">
-          <h3><span class="ico">1</span>Save in one click</h3>
-          <p>Capture the current page — title, icon, URL — from the popup, the right-click menu, or <code>Alt+Shift+D</code>.</p>
-        </div>
-        <div class="card">
-          <h3><span class="ico">2</span>Open and focus</h3>
-          <p>Clicking an entry opens the page with the username field focused, so the saved-password dropdown lands where you expect it.</p>
-        </div>
-        <div class="card">
-          <h3><span class="ico">3</span>Omnibox shortcut</h3>
-          <p>Type <code>ld</code> and a space in the address bar, then a site name. The entry opens without touching the mouse.</p>
-        </div>
-        <div class="card">
-          <h3><span class="ico">4</span>Account memory</h3>
-          <p>Each entry remembers the username you last filled and shows it under the name. Passwords are never read.</p>
-        </div>
-        <div class="card">
-          <h3><span class="ico">5</span>Auto-select (Pro)</h3>
-          <p>Sites that remember several logins: LoginDock picks the configured position, reads the username back, and retries if the list moved.</p>
-        </div>
-        <div class="card">
-          <h3><span class="ico">6</span>JSON backup</h3>
-          <p>Export your entries and import them on another browser. Free, and not tied to a licence.</p>
-        </div>
+      <div class="section-head">
+        <p class="kicker">02</p>
+        <h2 id="i-plan-title">Free, and Pro when you need it</h2>
+        <p id="i-plan-lead">Five entries is where a personal login list starts. The licence is for people who keep dozens, or who want the account picked for them.</p>
       </div>
-      <figure style="margin:34px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)">
-        <img src="screenshots/01-login-list.png" alt="The LoginDock popup open over a sign-in page" width="1280" height="800" loading="lazy">
-      </figure>
+      <div class="plans" id="i-plans"><article class="plan"><div class="plan-top"><span class="plan-mark free"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Free</h3></div><p>5 entries · unlimited opens — save from the popup, the menu or the shortcut; open with the login field focused; omnibox quick open; reuse an already-open tab; search, rename, delete with confirmation; duplicate protection; account memory; JSON export and import.</p></article><article class="plan premium"><div class="plan-top"><span class="plan-mark premium"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Pro</h3></div><p>One-time licence · two browsers — unlimited entries; auto-select account with username readback; one click on “I’m not a robot” checkboxes; cross-device sync of entries; everything in Free.</p></article></svg></span><h3>Free</h3></div><p>up to 20 minutes per file, MP3 or WAV, auto-download, the full library (play, download, rename, delete), recovery of unfinished recordings, and the keyboard shortcut.</p></article>
+        <article class="plan premium"><div class="plan-top"><span class="plan-mark premium"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Pro</h3></div><p>no time limit — a recording runs until you stop it or the tab closes — plus lossless trim. One licence key activates on two browsers, and removing the licence frees that slot again.</p></article>
+      </div>
+      <div class="plan-note" id="i-plan-note">Free for 5 entries, forever. No account to create. One licence activates on two browsers; removing it frees the slot. Checks are throttled to about every two hours, work offline from cache, and never lock features if they fail.</div>
     </div>
   </section>
 
-  <section id="plans">
+  <section class="block" id="privacy">
     <div class="wrap">
-      <h2>Free, and Pro when you need it</h2>
-      <p class="sub">Five entries is where a personal login list starts. The licence is for people who keep dozens, or who want the account picked for them.</p>
-      <div class="split">
-        <div class="plan">
-          <span class="tag">Free</span>
-          <h3>Everything local</h3>
-          <p class="price">5 entries · unlimited opens</p>
-          <ul class="list">
-            <li>Save from the popup, the menu or the shortcut</li>
-            <li>Open with the login field focused</li>
-            <li>Omnibox quick open</li>
-            <li>Reuse an already-open tab</li>
-            <li>Search, rename, delete with confirmation</li>
-            <li>Duplicate protection</li>
-            <li>Account memory</li>
-            <li>JSON export and import</li>
-          </ul>
-        </div>
-        <div class="plan pro">
-          <span class="tag">Pro</span>
-          <h3>For a long list</h3>
-          <p class="price">One-time licence · two browsers</p>
-          <ul class="list">
-            <li>Unlimited entries</li>
-            <li>Auto-select account, with username readback</li>
-            <li>One click on “I'm not a robot” checkboxes</li>
-            <li>Cross-device sync of entries</li>
-            <li>Everything in Free</li>
-          </ul>
-        </div>
-      </div>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://annmax1983.com/checkout?plugin=logindock">Unlock Pro</a>
-        <a class="btn btn-secondary" href="https://annmax1983.com/pricing">Compare all tools</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="wrap">
-      <h2>Your passwords stay in the browser</h2>
-      <p class="sub">LoginDock is a list of addresses. The filling is done by the password manager you already trust.</p>
-      <div class="split" style="align-items:start">
-        <div class="check">
-          <div><span class="ico">✓</span><span><b>No password storage.</b> Nothing LoginDock keeps can log anyone in: title, URL, icon address, account position and the username you used last.</span></div>
-          <div><span class="ico">✓</span><span><b>No blanket page access.</b> Site access is asked for one origin at a time, the first time you open an entry there.</span></div>
-          <div><span class="ico">✓</span><span><b>No analytics.</b> No telemetry, no advertising identifiers, no session recordings.</span></div>
-          <div><span class="ico">✓</span><span><b>You always click Sign in.</b> LoginDock never submits a login form.</span></div>
-        </div>
+      <div class="privacy-panel">
         <div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Permission</th><th>Why</th></tr></thead>
-              <tbody>
-                <tr><td><code>storage</code></td><td>Entries and settings on this device</td></tr>
-                <tr><td><code>contextMenus</code></td><td>The right-click save item</td></tr>
-                <tr><td><code>scripting</code>, <code>activeTab</code></td><td>Injecting the assist script on demand</td></tr>
-                <tr><td>Per-site access</td><td>Asked when you first open an entry on a site</td></tr>
-                <tr><td><code>debugger</code> (optional)</td><td>Pro account auto-select and verification click</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="font-size:13px;color:var(--muted);margin-top:14px">Full detail in the <a href="privacy-policy.html">privacy policy</a>.</p>
+          <span class="panel-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span>
+          <h2 id="i-priv-title">Your passwords stay in the browser</h2>
+          <p class="panel-lead" id="i-priv-lead">LoginDock is a list of addresses. The filling is done by the password manager you already trust — no password storage, no blanket page access, no analytics, and you always click Sign in.</p>
+          <div class="points" id="i-priv-points"><span class="point"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No password storage</span><span class="point"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No blanket page access</span><span class="point"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No analytics</span></svg>Local recordings</span><span class="point"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No account</span><span class="point"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Optional licence</span></div>
+          <a class="text-link" href="privacy-policy.html"><span id="i-priv-cta">Read the privacy policy</span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="privacy-visual" aria-hidden="true">
+          <span class="ring one"></span><span class="ring two"></span><span class="ring three"></span>
+          <span class="lock-badge"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="support-card">
+        <div class="support-copy">
+          <p class="kicker" id="i-support-eyebrow">Support the developer</p>
+          <h2 id="i-support-title">💌 A Note to You</h2>
+          <div id="i-support-copy"><p>Thank you for using LoginDock. I built it because sign-in pages are the one place a password manager already does the hard part — LoginDock just gets you there in a click.</p><p>If it saves you a few clicks a day, that’s already the best reward I could ask for.</p><p>Of course, if you’d like to <span class="heart">☕</span> buy me a coffee, it would truly make my day — and keep me motivated to make LoginDock even better.</p></p><p>If it helps you too, that's already the best reward I could ask for.</p><p>Of course, if you'd like to <span class="heart">☕</span> buy me a coffee, it would truly make my day — and keep me motivated to make TabTape even better.</p></div>
+          <p class="disclaimer" id="i-support-disclaimer" hidden></p>
+        </div>
+        <div class="kofi">
+          <div class="kofi-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/><path d="M7 4v2M11 4v2"/></svg></div>
+          <p id="i-support-hint">Click the button below to visit the support page</p>
+          <a class="btn btn-primary kofi-btn" href="https://ko-fi.com/annmax?ref=logindock" target="_blank" rel="noopener"><span id="i-support-btn-label">Support My Work</span></a>
+          <p class="kofi-note">Ko-fi</p>
         </div>
       </div>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap row">
-    <span>© 2026 AnnMax · LoginDock</span>
-    <span>
-      <a href="https://annmax1983.com/extensions/logindock">Product page</a> ·
-      <a href="privacy-policy.html">Privacy policy</a> ·
-      <a href="https://annmax1983.com/privacy">Site privacy</a> ·
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="icons/icon128.png" alt="" width="30" height="30">
+      <div>LoginDock<span class="copy" id="i-footer-copy">© 2026 LoginDock</span></div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://annmax1983.com/extensions" target="_blank" rel="noopener" id="i-footer-more">More extensions</a>
+      <a href="privacy-policy.html" id="i-footer-privacy">Privacy</a>
+      <a href="https://annmax1983.com/extensions/logindock" target="_blank" rel="noopener" id="i-footer-site">Product page</a>
       <a href="mailto:support@annmax1983.com">support@annmax1983.com</a>
-    </span>
+    </nav>
   </div>
 </footer>
+<script>
+const MODEL = {"name":"LoginDock","icon":"icons/icon128.png","site":"https://annmax1983.com/extensions/logindock","support":"https://ko-fi.com/annmax?ref=logindock","slug":"logindock","langs":{"en":{"tagline":"Every login page, one click away. · No password storage, ever","intro":"Save the sign-in pages you use and reopen them in a click — field focused, your browser's own password manager offering the login. LoginDock never sees or stores a password, because it never asks for one.","why":["Save in one click — capture the current page (title, icon, URL) from the popup, the right-click menu, or Alt+Shift+D.","Open and focus — clicking an entry opens the page with the username field focused, so the saved-password dropdown lands where you expect it.","Omnibox shortcut — type ld and a space in the address bar, then a site name; the entry opens without touching the mouse.","Account memory — each entry remembers the username you last filled and shows it under the name. Passwords are never read.","Auto-select (Pro) — for sites with several logins, LoginDock picks the configured position, reads the username back, and retries if the list moved.","JSON backup — export your entries and import them on another browser. Free, and not tied to a licence.","Reuse an already-open tab — optionally refresh an existing tab instead of opening a new one.","Search, rename and delete entries, with confirmation on delete.","Duplicate protection — the same sign-in page is never saved twice.","One click on “I’m not a robot” checkboxes (Pro) — best-effort, and never image CAPTCHAs.","Cross-device sync of entries (Pro) — via your browser account, entries only, never passwords.","You always click Sign in — LoginDock never submits a login form, and per-site access is asked for one origin at a time."],"plan":{"free":"5 entries · unlimited opens — save from the popup, the menu or the shortcut; open with the login field focused; omnibox quick open; reuse an already-open tab; search, rename, delete with confirmation; duplicate protection; account memory; JSON export and import.","premium":"One-time licence · two browsers — unlimited entries; auto-select account with username readback; one click on “I’m not a robot” checkboxes; cross-device sync of entries; everything in Free.","note":"Free for 5 entries, forever. No account to create. One licence activates on two browsers; removing it frees the slot. Checks are throttled to about every two hours, work offline from cache, and never lock features if they fail."},"thankTitle":"💌 A Note to You","thank":["Thank you for using LoginDock. I built it because sign-in pages are the one place a password manager already does the hard part — LoginDock just gets you there in a click.","If it saves you a few clicks a day, that’s already the best reward I could ask for.","Of course, if you’d like to <span class=\"heart\">☕</span> buy me a coffee, it would truly make my day — and keep me motivated to make LoginDock even better."],"disclaimer":"","ctaHint":"Click the button below to visit the support page","btnText":"Support My Work","ui":{"navFeatures":"Features","navPlans":"Free & Pro","navPrivacy":"Privacy","navSupport":"Support","eyebrow":"Chrome & Edge · MV3","badgeFree":"Free + Pro","badgeLocal":"Runs locally","badgeNoTrack":"No tracking","badgeBrowsers":"Chrome & Edge","ctaGet":"Get LoginDock","ctaPrivacy":"Privacy policy","featuresTitle":"Built for the pages you sign in to","featuresLead":"Not another bookmark manager with folders to tidy. One short list, one click, and the browser does what it is already good at.","moreTitle":"Also included","freeLabel":"Free","premiumLabel":"Pro","planTitle":"Free, and Pro when you need it","planLead":"Five entries is where a personal login list starts. The licence is for people who keep dozens, or who want the account picked for them.","privacyTitle":"Your passwords stay in the browser","privacyLead":"LoginDock is a list of addresses. The filling is done by the password manager you already trust — no password storage, no blanket page access, no analytics, and you always click Sign in.","privacyPoints":["No password storage","No blanket page access","No analytics"],"privacyCta":"Read the privacy policy","supportEyebrow":"Support the developer","footerMore":"More extensions","footerPrivacy":"Privacy","footerSite":"Product page"}},"zh":{"tagline":"每个登录页，一点即达。 · 绝不存储密码","intro":"把常用的登录页收藏起来，点一下就重新打开——焦点停在用户名字段，由浏览器自带的密码管理器给出登录。LoginDock 从不读取、存储密码，因为它根本不会索要密码。","why":["一键收藏 —— 在弹窗、右键菜单或用 Alt+Shift+D，把当前登录页（标题、图标、网址）收入入口列表。","打开即填 —— 打开入口时聚焦用户名字段，让浏览器已存密码的下拉列表出现在你期待的位置。","地址栏快捷打开 —— 地址栏输入 ld 加空格，再输站点名，无需碰鼠标即可打开入口。","账号记忆 —— 每个入口记住上次填充的用户名并显示在其下方；密码永不被读取。","自动选账号（Pro）—— 对记住多个登录名的站点，LoginDock 选取设定位置，读回用户名核对，若下拉顺序变了会自动试下一个。","JSON 备份 —— 导出入口、在另一浏览器导入；免费，且不与授权绑定。","复用已打开标签页 —— 可选：打开入口时刷新已有标签页，而不是新开一个。","搜索、重命名、删除入口，删除需二次确认。","去重保护 —— 同一个登录页不会被保存两次。","「我不是机器人」复选框一键点击（Pro）—— 尽力而为，绝不识别图片验证码。","跨设备入口同步（Pro）—— 经由浏览器账号，只同步入口，绝不含密码。","登录永远由你点击 —— LoginDock 从不替你提交表单；站点权限按来源逐个询问。"],"plan":{"free":"5 个入口 · 不限打开次数 —— 弹窗 / 菜单 / 快捷键收藏；打开时聚焦登录框；地址栏快捷打开；复用已打开标签页；搜索、重命名、删除需确认；去重；账号记忆；JSON 导出与导入。","premium":"一次性授权 · 两个浏览器 —— 不限入口数；自动选账号含用户名读回；「我不是机器人」复选框点击；跨设备入口同步；包含免费版全部功能。","note":"永久免费 5 个入口，无需注册账号。一个授权码可在两个浏览器激活，移除即释放名额。校验约每两小时一次，离线凭缓存可用，校验失败不会锁住功能。"},"thankTitle":"💌 想对你说","thank":["感谢你使用 LoginDock。做这个工具，是因为登录页恰恰是密码管理器已经把最难的部分做完的地方——LoginDock 只是让你一键到达那里。","如果它每天帮你省下几次点击，那对我来说就是最好的回报。","当然，如果你愿意请我喝一杯 <span class=\"heart\">☕</span> 咖啡，我会非常开心——这会让我更有动力继续打磨它。"],"disclaimer":"","ctaHint":"点击下方按钮，跳转到支持页面","btnText":"支持我的工作","ui":{"navFeatures":"功能","navPlans":"免费与 Pro","navPrivacy":"隐私","navSupport":"支持","eyebrow":"Chrome 与 Edge · MV3","badgeFree":"免费 + Pro","badgeLocal":"本地运行","badgeNoTrack":"无追踪","badgeBrowsers":"Chrome 与 Edge","ctaGet":"获取 LoginDock","ctaPrivacy":"隐私政策","featuresTitle":"为你的登录页而造","featuresLead":"不是又一个要整理文件夹的书签管理器。一张短清单，一次点击，剩下的交给浏览器去做它本来擅长的事。","moreTitle":"还包括","freeLabel":"免费版","premiumLabel":"Pro 版","planTitle":"免费，需要时再上 Pro","planLead":"五个入口是个人登录清单的起点。授权是给那些要记几十个站点、或希望自动选好账号的人准备的。","privacyTitle":"密码留在浏览器里","privacyLead":"LoginDock 只是一份地址清单。填充由你已信任的密码管理器完成——不存密码、不申请整站权限、不做统计，登录永远由你点击。","privacyPoints":["不存密码","不申请整站权限","无统计"],"privacyCta":"阅读隐私政策","supportEyebrow":"支持开发者","footerMore":"更多扩展","footerPrivacy":"隐私","footerSite":"产品页"}},"ja":{"tagline":"すべてのログインページをワンクリックで。 · パスワードは保存しません","intro":"よく使うログインページを保存し、ワンクリックで開き直します。ユーザー名欄にフォーカスし、ブラウザ標準のパスワードマネージャーがログインを提案します。LoginDock はパスワードを一切読み取らず、保存しません——そもそも尋ねもしないからです。","why":["ワンクリック保存 —— ポップアップ、右クリックメニュー、または Alt+Shift+D から現在のページ（タイトル・アイコン・URL）を保存。","開いてフォーカス —— エントリーを開くとユーザー名欄にフォーカスし、保存済みパスワードの候補が期待どおりに表示されます。","アドレスバーでクイックオープン —— 「ld」とスペース、続けてサイト名を入力。マウスに触れずに開けます。","アカウント記憶 —— 各エントリーが前回入力したユーザー名を記憶して名前の下に表示。パスワードは読み取りません。","自動選択（Pro）—— 複数のアカウントを持つサイトで、設定した位置を選び、ユーザー名を読み戻して照合し、候補の順序が変われば次の位置を試します。","JSON バックアップ —— エントリーを書き出して別のブラウザへ復元。無料で、ライセンスにも縛られません。","開いているタブを再利用 —— オプション：新しいタブではなく既存タブを再読み込み。","エントリーの検索・名前変更・削除（削除時は確認あり）。","重複防止 —— 同じログインページは二度保存されません。","「私はロボットではありません」チェックをワンクリック（Pro）—— ベストエフォートで、画像 CAPTCHA は解きません。","デバイス間エントリー同期（Pro）—— ブラウザアカウント経由、エントリーのみでパスワードは含みません。","ログインは必ずあなたがクリック —— LoginDock はフォームを送信せず、サイト権限はオリジンごとに尋ねます。"],"plan":{"free":"5 エントリー · 開く回数は無制限 —— ポップアップ / メニュー / ショートカットで保存、ログイン欄にフォーカスして開く、アドレスバーでクイックオープン、開いているタブを再利用、検索・名前変更・削除（確認あり）、重複防止、アカウント記憶、JSON 書き出しと復元。","premium":"一度きりのライセンス · 2 ブラウザ —— エントリー無制限、アカウント自動選択（ユーザー名読み戻し付き）、「私はロボットではありません」チェック、デバイス間エントリー同期、無料版の全機能。","note":"5 エントリーは永遠に無料、アカウント登録不要。ライセンスは 2 ブラウザで有効で、削除すれば枠が空きます。確認は約 2 時間ごとに制限され、オフラインでもキャッシュで動作し、失敗しても機能はロックされません。"},"thankTitle":"💌 ご利用ありがとうございます","thank":["LoginDock をご利用いただきありがとうございます。ログインページこそ、パスワードマネージャーが最も難しい部分をこなしてくれる場所です。LoginDock はそこへワンクリックで連れて行くだけのツールです。","毎回クリックを少しでも減らせたなら、それが何よりの喜びです。","もしよろしければ、コーヒーを <span class=\"heart\">☕</span> 一杯おごっていただけるととても嬉しく、より良い LoginDock を作る励みになります。"],"disclaimer":"","ctaHint":"下のボタンをクリックするとサポートページに移動します","btnText":"開発を支援する","ui":{"navFeatures":"機能","navPlans":"無料とPro","navPrivacy":"プライバシー","navSupport":"サポート","eyebrow":"Chrome と Edge · MV3","badgeFree":"無料 + Pro","badgeLocal":"端末上で動作","badgeNoTrack":"トラッキングなし","badgeBrowsers":"Chrome と Edge","ctaGet":"LoginDock を入手","ctaPrivacy":"プライバシーポリシー","featuresTitle":"ログインページのために","featuresLead":"整理するフォルダが増えるだけのブックマーク管理ではありません。短いリストをひとつ、クリックをひとつ。あとはブラウザが得意なことをするだけです。","moreTitle":"その他の機能","freeLabel":"無料版","premiumLabel":"Pro","planTitle":"無料、必要になったら Pro","planLead":"5 エントリーは個人用ログインリストの出発点。数十件を扱う方や、アカウントを自動で選びたい方のためのライセンスです。","privacyTitle":"パスワードはブラウザの中に","privacyLead":"LoginDock はアドレスの一覧にすぎません。入力はあなたが信頼するパスワードマネージャーが担当——パスワード保存なし、包括的なサイト権限なし、トラッキングなし、ログインは必ずあなたがクリック。","privacyPoints":["パスワード保存なし","包括的なサイト権限なし","トラッキングなし"],"privacyCta":"プライバシーポリシーを読む","supportEyebrow":"開発を支援","footerMore":"他の拡張機能","footerPrivacy":"プライバシー","footerSite":"製品ページ"}},"de":{"tagline":"Jede Login-Seite, einen Klick entfernt. · Nie ein Passwort gespeichert","intro":"Speichere die Login-Seiten, die du wirklich nutzt, und öffne sie mit einem Klick erneut — das Benutzername-Feld ist fokussiert, und der Passwortmanager deines Browsers bietet die Anmeldung an. LoginDock sieht und speichert niemals ein Passwort, weil es gar nicht danach fragt.","why":["Mit einem Klick speichern — die aktuelle Seite (Titel, Symbol, URL) aus dem Popup, dem Rechtsklick-Menü oder mit Alt+Shift+D übernehmen.","Öffnen und fokussieren — beim Öffnen wird das Benutzername-Feld fokussiert, sodass das Dropdown gespeicherter Passwörter genau dort erscheint, wo du es erwartest.","Adressleisten-Kürzel — »ld« und ein Leerzeichen in der Adressleiste, dann ein Seitenname; der Eintrag öffnet sich ohne Mausklick.","Konto-Gedächtnis — merkt sich pro Eintrag den zuletzt ausgefüllten Benutzernamen und zeigt ihn unter dem Namen. Passwörter werden nie gelesen.","Automatische Kontoauswahl (Pro) — bei Seiten mit mehreren Logins wählt LoginDock die eingestellte Position, liest den Benutzernamen zurück und versucht die nächste Position, falls sich die Reihenfolge geändert hat.","JSON-Sicherung — Einträge exportieren und in einem anderen Browser wiederherstellen. Kostenlos und nicht an eine Lizenz gebunden.","Geöffneten Tab wiederverwenden — optional: vorhandenen Tab neu laden statt einen neuen zu öffnen.","Einträge suchen, umbenennen und löschen — mit Bestätigung beim Löschen.","Duplikatschutz — dieselbe Login-Seite wird nie zweimal gespeichert.","Ein Klick auf „Ich bin kein Roboter“-Checkboxen (Pro) — bestmöglich, Bild-CAPTCHAs werden nie gelöst.","Geräteübergreifende Synchronisierung (Pro) — über dein Browserkonto, nur Einträge, nie Passwörter.","Anmelden klicken immer du — LoginDock sendet nie ein Formular ab, und Seitenzugriff wird pro Origin einzeln angefragt."],"plan":{"free":"5 Einträge · unbegrenzt öffnen — Speichern per Popup, Menü oder Kürzel; Öffnen mit fokussiertem Login-Feld; Adressleisten-Kürzel; geöffneten Tab wiederverwenden; Suchen, Umbenennen, Löschen mit Bestätigung; Duplikatschutz; Konto-Gedächtnis; JSON-Export und -Import.","premium":"Einmalige Lizenz · zwei Browser — unbegrenzte Einträge; automatische Kontoauswahl mit Rücklesen des Benutzernamens; Klick auf „Ich bin kein Roboter“-Checkboxen; geräteübergreifende Eintrags-Sync; alles aus Free.","note":"5 Einträge dauerhaft kostenlos, kein Konto nötig. Eine Lizenz aktiviert zwei Browser; Entfernen gibt den Platz frei. Die Prüfung ist auf etwa alle zwei Stunden gedrosselt, funktioniert offline zwischengespeichert und sperrt bei Fehlern nie Funktionen."},"thankTitle":"💌 Ein paar Worte an Sie","thank":["Danke, dass Sie LoginDock nutzen. Ich habe dieses Tool gebaut, weil Login-Seiten genau der Ort sind, an dem der Passwortmanager bereits den schwierigen Teil erledigt — LoginDock bringt Sie nur mit einem Klick dorthin.","Wenn es Ihnen ein paar Klicks am Tag erspart, ist das schon die beste Belohnung, die ich mir wünschen kann.","Wenn Sie mir gerne einen <span class=\"heart\">☕</span> Kaffee ausgeben möchten, würde mich das sehr freuen — und motivieren, LoginDock noch besser zu machen."],"disclaimer":"","ctaHint":"Klicken Sie auf die Schaltfläche unten, um die Support-Seite zu besuchen","btnText":"Meine Arbeit unterstützen","ui":{"navFeatures":"Funktionen","navPlans":"Free & Pro","navPrivacy":"Datenschutz","navSupport":"Support","eyebrow":"Chrome & Edge · MV3","badgeFree":"Free + Pro","badgeLocal":"Läuft lokal","badgeNoTrack":"Kein Tracking","badgeBrowsers":"Chrome & Edge","ctaGet":"LoginDock holen","ctaPrivacy":"Datenschutzerklärung","featuresTitle":"Gebaut für die Seiten, auf denen du dich anmeldest","featuresLead":"Kein weiterer Lesezeichen-Manager mit Ordnern zum Aufräumen. Eine kurze Liste, ein Klick — den Rest macht der Browser, worin er schon gut ist.","moreTitle":"Außerdem","freeLabel":"Free","premiumLabel":"Pro","planTitle":"Kostenlos, und Pro wenn du es brauchst","planLead":"Fünf Einträge sind der Anfang einer persönlichen Login-Liste. Die Lizenz ist für Menschen, die Dutzende verwalten oder die das Konto automatisch gewählt haben möchten.","privacyTitle":"Passwörter bleiben im Browser","privacyLead":"LoginDock ist nur eine Liste von Adressen. Das Ausfüllen übernimmt der Passwortmanager, dem du bereits vertraust — keine Passwortspeicherung, kein pauschaler Seitenzugriff, kein Tracking, und Anmelden klickst immer du.","privacyPoints":["Keine Passwortspeicherung","Kein pauschaler Seitenzugriff","Kein Tracking"],"privacyCta":"Datenschutzerklärung lesen","supportEyebrow":"Unterstütze die Entwicklung","footerMore":"Weitere Erweiterungen","footerPrivacy":"Datenschutz","footerSite":"Produktseite"}},"es":{"tagline":"Cada página de inicio, a un clic. · Nunca se guarda una contraseña","intro":"Guarda las páginas de inicio que realmente usas y vuelve a abrirlas con un clic: el campo de usuario queda enfocado y el gestor de contraseñas de tu navegador ofrece el acceso. LoginDock nunca ve ni guarda una contraseña, porque ni siquiera la pide.","why":["Guardar con un clic — captura la página actual (título, icono, URL) desde el popup, el menú contextual o con Alt+Shift+D.","Abrir y enfocar — al abrir una entrada se enfoca el campo de usuario, para que el desplegable de contraseñas guardadas aparezca donde esperas.","Atajo de la barra de direcciones — escribe «ld» y un espacio, luego el nombre del sitio; la entrada se abre sin tocar el ratón.","Memoria de cuenta — cada entrada recuerda el último usuario rellenado y lo muestra bajo el nombre. Nunca se leen contraseñas.","Selección automática (Pro) — en sitios con varios inicios de sesión, elige la posición configurada, relee el usuario y prueba la siguiente si el orden cambió.","Copia JSON — exporta tus entradas y restáuralas en otro navegador. Gratis y sin ataduras a ninguna licencia.","Reutilizar pestaña abierta — opcional: recargar la pestaña existente en lugar de abrir una nueva.","Buscar, renombrar y eliminar entradas, con confirmación al eliminar.","Protección contra duplicados — la misma página de inicio nunca se guarda dos veces.","Un clic en casillas «No soy un robot» (Pro) — mejor esfuerzo, sin resolver CAPTCHAs de imagen.","Sincronización de entradas entre dispositivos (Pro) — vía tu cuenta del navegador, solo entradas, nunca contraseñas.","Iniciar sesión lo pulsas tú — LoginDock nunca envía el formulario, y el acceso a cada sitio se pide de uno en uno."],"plan":{"free":"5 entradas · aperturas ilimitadas — guardar desde popup, menú o atajo; abrir con el campo de acceso enfocado; apertura rápida desde la barra; reutilizar pestaña abierta; buscar, renombrar, eliminar con confirmación; anti-duplicados; memoria de cuenta; exportar e importar JSON.","premium":"Licencia única · dos navegadores — entradas ilimitadas; selección automática de cuenta con relectura del usuario; clic en casillas «No soy un robot»; sincronización entre dispositivos; todo lo de Gratis.","note":"5 entradas gratis para siempre, sin cuenta que crear. Una clave activa dos navegadores; al quitarla se libera la plaza. La validación se limita a unas 2 horas, funciona sin conexión con caché y nunca bloquea funciones si falla."},"thankTitle":"💌 Unas palabras para ti","thank":["Gracias por usar LoginDock. Construí esta herramienta porque las páginas de inicio son justo donde el gestor de contraseñas ya hace la parte difícil — LoginDock solo te lleva allí con un clic.","Si te ahorra unos clics al día, esa ya es la mejor recompensa que puedo pedir.","Por supuesto, si quieres invitarme a un <span class=\"heart\">☕</span> café, me haría muy feliz — y me motivaría a seguir mejorando LoginDock."],"disclaimer":"","ctaHint":"Haz clic en el botón de abajo para visitar la página de apoyo","btnText":"Apoya mi trabajo","ui":{"navFeatures":"Funciones","navPlans":"Gratis y Pro","navPrivacy":"Privacidad","navSupport":"Apoyo","eyebrow":"Chrome y Edge · MV3","badgeFree":"Gratis + Pro","badgeLocal":"Se ejecuta en local","badgeNoTrack":"Sin rastreo","badgeBrowsers":"Chrome y Edge","ctaGet":"Obtener LoginDock","ctaPrivacy":"Política de privacidad","featuresTitle":"Hecho para las páginas donde inicias sesión","featuresLead":"No es otro gestor de marcadores con carpetas que ordenar. Una lista corta, un clic, y el navegador hace lo que ya hace bien.","moreTitle":"También incluye","freeLabel":"Gratis","premiumLabel":"Pro","planTitle":"Gratis, y Pro cuando lo necesites","planLead":"Cinco entradas es donde empieza una lista personal de accesos. La licencia es para quienes guardan decenas o quieren que el usuario se elija automáticamente.","privacyTitle":"Las contraseñas se quedan en el navegador","privacyLead":"LoginDock es solo una lista de direcciones. El rellenado lo hace el gestor de contraseñas en el que ya confías: sin guardar contraseñas, sin acceso global a páginas, sin rastreo, y el inicio de sesión lo pulsas tú.","privacyPoints":["Sin guardar contraseñas","Sin acceso global a páginas","Sin rastreo"],"privacyCta":"Leer la política de privacidad","supportEyebrow":"Apoya al desarrollador","footerMore":"Más extensiones","footerPrivacy":"Privacidad","footerSite":"Página del producto"}},"fr":{"tagline":"Chaque page de connexion, à un clic. · Aucun mot de passe stocké","intro":"Enregistrez les pages de connexion que vous utilisez vraiment et rouvrez-les d’un clic : le champ identifiant reçoit le focus et le gestionnaire de mots de passe du navigateur propose la connexion. LoginDock ne voit ni ne stocke jamais de mot de passe, puisqu’il n’en demande même pas.","why":["Enregistrer en un clic — capturez la page actuelle (titre, icône, URL) depuis le popup, le menu contextuel ou avec Alt+Shift+D.","Ouvrir et focaliser — à l’ouverture d’une entrée, le champ identifiant reçoit le focus pour que le menu des mots de passe enregistrés apparaisse où vous l’attendez.","Raccourci de la barre d’adresse — tapez « ld » et une espace, puis un nom de site ; l’entrée s’ouvre sans toucher la souris.","Mémoire de compte — chaque entrée retient le dernier identifiant saisi et l’affiche sous le nom. Les mots de passe ne sont jamais lus.","Sélection automatique du compte (Pro) — sur les sites à plusieurs comptes, choisit la position configurée, relit l’identifiant et essaie la suivante si l’ordre a changé.","Sauvegarde JSON — exportez vos entrées et restaurez-les sur un autre navigateur. Gratuit, sans lien avec une licence.","Réutiliser l’onglet ouvert — facultatif : recharger l’onglet existant au lieu d’en ouvrir un nouveau.","Rechercher, renommer et supprimer des entrées, avec confirmation à la suppression.","Protection contre les doublons — la même page de connexion n’est jamais enregistrée deux fois.","Un clic sur les cases « Je ne suis pas un robot » (Pro) — au mieux, sans résoudre les CAPTCHA visuels.","Synchronisation des entrées entre appareils (Pro) — via votre compte navigateur, entrées uniquement, jamais de mots de passe.","Connexion : c’est vous qui cliquez — LoginDock ne soumet jamais le formulaire, et l’accès à chaque site est demandé un par un."],"plan":{"free":"5 entrées · ouvertures illimitées — enregistrer depuis le popup, le menu ou le raccourci ; ouvrir avec le champ de connexion focalisé ; ouverture rapide via la barre ; réutiliser l’onglet ouvert ; rechercher, renommer, supprimer avec confirmation ; anti-doublons ; mémoire de compte ; export et import JSON.","premium":"Licence unique · deux navigateurs — entrées illimitées ; sélection automatique du compte avec relecture de l’identifiant ; clic sur les cases « Je ne suis pas un robot » ; synchronisation entre appareils ; tout le gratuit.","note":"5 entrées gratuites pour toujours, sans compte à créer. Une clé active deux navigateurs ; la retirer libère la place. La validation est limitée à ~toutes les 2 heures, fonctionne hors ligne avec le cache et ne verrouille jamais les fonctions en cas d’échec."},"thankTitle":"💌 Un petit mot pour vous","thank":["Merci d’utiliser LoginDock. J’ai construit cet outil parce que les pages de connexion sont justement là où le gestionnaire de mots de passe fait déjà la partie difficile — LoginDock vous y amène simplement d’un clic.","S’il vous fait gagner quelques clics par jour, c’est déjà la plus belle récompense que je puisse demander.","Bien sûr, si vous souhaitez m’offrir un <span class=\"heart\">☕</span> café, cela me ferait très plaisir — et me motiverait à améliorer LoginDock encore davantage."],"disclaimer":"","ctaHint":"Cliquez sur le bouton ci-dessous pour visiter la page de soutien","btnText":"Soutenir mon travail","ui":{"navFeatures":"Fonctionnalités","navPlans":"Gratuit et Pro","navPrivacy":"Confidentialité","navSupport":"Soutien","eyebrow":"Chrome et Edge · MV3","badgeFree":"Gratuit + Pro","badgeLocal":"Fonctionne en local","badgeNoTrack":"Aucun suivi","badgeBrowsers":"Chrome et Edge","ctaGet":"Obtenir LoginDock","ctaPrivacy":"Politique de confidentialité","featuresTitle":"Fait pour les pages où vous vous connectez","featuresLead":"Pas un énième gestionnaire de favoris avec des dossiers à ranger. Une courte liste, un clic, et le navigateur fait ce qu’il sait déjà bien faire.","moreTitle":"Également inclus","freeLabel":"Gratuit","premiumLabel":"Pro","planTitle":"Gratuit, et Pro quand il le faut","planLead":"Cinq entrées, c’est là que commence une liste personnelle de connexions. La licence est pour ceux qui en gardent des dizaines ou veulent que le compte soit choisi automatiquement.","privacyTitle":"Les mots de passe restent dans le navigateur","privacyLead":"LoginDock n’est qu’une liste d’adresses. Le remplissage est fait par le gestionnaire de mots de passe auquel vous faites confiance : aucun mot de passe stocké, aucun accès global aux pages, aucun suivi, et c’est vous qui cliquez sur Connexion.","privacyPoints":["Aucun mot de passe stocké","Aucun accès global aux pages","Aucun suivi"],"privacyCta":"Lire la politique de confidentialité","supportEyebrow":"Soutenez le développeur","footerMore":"Plus d'extensions","footerPrivacy":"Confidentialité","footerSite":"Page du produit"}}}};
+const LANG_KEY = "vkt-logindock-lang";
+(function () {
+  "use strict";
 
+  var select = document.getElementById("i-lang");
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value == null ? "" : value;
+  }
+
+  function detect() {
+    var codes = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < codes.length; i++) {
+      var code = String(codes[i] || "").toLowerCase();
+      if (code.indexOf("zh") === 0) return "zh";
+      if (code.indexOf("ja") === 0) return "ja";
+      if (code.indexOf("de") === 0) return "de";
+      if (code.indexOf("es") === 0) return "es";
+      if (code.indexOf("fr") === 0) return "fr";
+      if (code.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+
+  function stripLead(value) {
+    var text = String(value == null ? "" : value);
+    var match = text.match(/^([^:：]{1,70})[:：]\s*/);
+    if (match && /(free|gratis|kostenlos|gratuit|無料|免费|免費|premium|pro\b|payant|kostenpflichtig|プレミアム|有料|高级|高級|付费|付費|licen|lizenz|licencia|licence|授权|授權|ライセンス)/i.test(match[1])) {
+      return text.slice(match[0].length);
+    }
+    return text;
+  }
+
+  function sentence(value) {
+    var text = String(value == null ? "" : value);
+    return /^[a-z]/.test(text) ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+  }
+
+  function cleanNote(value) {
+    var text = String(value == null ? "" : value).trim();
+    if (/^(HOW IT WORKS|SO FUNKTIONIERT ES|CÓMO FUNCIONA|COMMENT ÇA MARCHE|使用方法|使い方)$/i.test(text)) return "";
+    return text;
+  }
+
+  var iconCheck = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var iconLocal = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></svg>';
+  var iconEye = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 9 4.5 9 7a11.7 11.7 0 0 1-2.3 3.6"/><path d="M6.2 6.2C4.2 7.7 3 9.7 3 12c0 2.5 4 7 9 7a11 11 0 0 0 4.2-.8"/></svg>';
+  var iconGlobe = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>';
+  var iconCoffee = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/><path d="M7 4v2M11 4v2"/></svg>';
+
+  function render(lang) {
+    var data = MODEL.langs[lang];
+    if (!data) return;
+    var u = data.ui;
+
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+
+    var parts = String(data.tagline || "").split("·").map(function (part) { return part.trim(); }).filter(Boolean);
+    var headline = parts.length ? parts.shift() : MODEL.name;
+
+    document.title = MODEL.name + " — " + headline;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", data.intro.slice(0, 158));
+
+    setText("i-nav-features", u.navFeatures);
+    setText("i-nav-plans", u.navPlans);
+    setText("i-nav-privacy", u.navPrivacy);
+    setText("i-nav-support", u.navSupport);
+    setText("i-eyebrow", u.eyebrow);
+    setText("i-h1", headline);
+    setText("i-intro", data.intro);
+    setText("i-get-label", u.ctaGet);
+    setText("i-privacy-label", u.ctaPrivacy);
+    setText("i-micro", u.badgeFree + " · " + u.badgeBrowsers);
+
+    var tagline = document.getElementById("i-tagline");
+    if (tagline) {
+      tagline.innerHTML = parts.map(function (part) { return "<span>" + esc(part) + "</span>"; }).join("");
+    }
+
+    var badges = document.getElementById("i-badges");
+    if (badges) {
+      badges.innerHTML = [
+        [iconLocal, u.badgeLocal],
+        [iconEye, u.badgeNoTrack],
+        [iconGlobe, u.badgeBrowsers]
+      ].map(function (item) {
+        return '<span class="badge">' + item[0] + esc(item[1]) + "</span>";
+      }).join("");
+    }
+
+    setText("i-app-name", MODEL.name);
+    setText("i-app-sub", u.badgeFree);
+    setText("i-app-browsers", u.badgeBrowsers);
+    var appPoints = document.getElementById("i-app-points");
+    if (appPoints) {
+      appPoints.innerHTML = u.privacyPoints.map(function (point) {
+        return "<div>" + iconCheck + "<span>" + esc(point) + "</span></div>";
+      }).join("");
+    }
+
+    setText("i-feat-title", u.featuresTitle);
+    setText("i-feat-lead", u.featuresLead);
+    setText("i-more-title", u.moreTitle);
+
+    var primary = data.why.slice(0, 6);
+    var extra = data.why.slice(6);
+    var featureGrid = document.getElementById("i-features");
+    if (featureGrid) {
+      featureGrid.innerHTML = primary.map(function (text, index) {
+        return '<article class="feature"><span class="num">' + String(index + 1).padStart(2, "0") + "</span><p>" + esc(text) + "</p></article>";
+      }).join("");
+    }
+
+    var morePanel = document.getElementById("i-more-panel");
+    var moreList = document.getElementById("i-more");
+    if (morePanel && moreList) {
+      if (extra.length) {
+        morePanel.hidden = false;
+        moreList.innerHTML = extra.map(function (text) { return "<li>" + esc(text) + "</li>"; }).join("");
+      } else {
+        morePanel.hidden = true;
+      }
+    }
+
+    setText("i-plan-title", u.planTitle);
+    setText("i-plan-lead", u.planLead);
+    var plans = document.getElementById("i-plans");
+    if (plans) {
+      plans.innerHTML =
+        '<article class="plan"><div class="plan-top"><span class="plan-mark free">' + iconCheck + "</span><h3>" + esc(u.freeLabel) + "</h3></div><p>" + esc(sentence(stripLead(data.plan.free))) + "</p></article>" +
+        '<article class="plan premium"><div class="plan-top"><span class="plan-mark premium">' + iconCheck + "</span><h3>" + esc(u.premiumLabel) + "</h3></div><p>" + esc(sentence(stripLead(data.plan.premium))) + "</p></article>";
+    }
+
+    var note = cleanNote(data.plan.note);
+    var planNote = document.getElementById("i-plan-note");
+    if (planNote) {
+      planNote.hidden = !note;
+      planNote.textContent = note;
+    }
+
+    setText("i-priv-title", u.privacyTitle);
+    setText("i-priv-lead", u.privacyLead);
+    setText("i-priv-cta", u.privacyCta);
+    var points = document.getElementById("i-priv-points");
+    if (points) {
+      points.innerHTML = u.privacyPoints.map(function (point) {
+        return '<span class="point">' + iconCheck + esc(point) + "</span>";
+      }).join("");
+    }
+
+    setText("i-support-eyebrow", u.supportEyebrow);
+    setText("i-support-title", data.thankTitle);
+    var copy = document.getElementById("i-support-copy");
+    if (copy) {
+      copy.innerHTML = data.thank.map(function (paragraph) { return "<p>" + paragraph + "</p>"; }).join("");
+    }
+    var hint = document.getElementById("i-support-hint");
+    if (hint) {
+      hint.hidden = !data.ctaHint;
+      hint.textContent = data.ctaHint || "";
+    }
+    setText("i-support-btn-label", data.btnText || "Buy Me a Coffee");
+    var disclaimer = document.getElementById("i-support-disclaimer");
+    if (disclaimer) {
+      disclaimer.hidden = !data.disclaimer;
+      disclaimer.textContent = data.disclaimer || "";
+    }
+
+    setText("i-footer-more", u.footerMore);
+    setText("i-footer-privacy", u.footerPrivacy);
+    setText("i-footer-site", u.footerSite);
+    setText("i-footer-copy", "© 2026 " + MODEL.name);
+  }
+
+  function storedLang() {
+    try { return localStorage.getItem(LANG_KEY); } catch (error) { return null; }
+  }
+
+  function remember(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (error) { /* storage can be blocked */ }
+  }
+
+  if (select) {
+    var saved = storedLang();
+    var initial = saved && MODEL.langs[saved] ? saved : detect();
+    if (!MODEL.langs[initial]) initial = "en";
+    select.value = initial;
+    if (initial !== "en") render(initial);
+    select.addEventListener("change", function () {
+      remember(select.value);
+      render(select.value);
+    });
+  }
+})();
+</script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Un gestionnaire de favoris pour pages de connexion. Enregistrez n'importe quelle
 - **Ouverture rapide via la barre d'adresse** —— tapez `ld` + espace, puis un nom de site.
 - **Réutiliser l'onglet ouvert** —— facultatif : à l'ouverture d'une entrée, son onglet existant est rechargé au lieu d'en ouvrir un nouveau.
 - **Export / import** —— sauvegardez vos entrées en JSON et restaurez-les sur n'importe quel navigateur (gratuit).
-- **Pro : sélection automatique du compte** —— souris et clavier simulés choisissent votre compte dans le menu natif (Chrome/Edge, autorisation facultative de débogueur). Avec calibration par relecture : l'identifiant choisi est vérifié, et la position suivante est essayée si l'ordre du menu a changé.
+- **Pro : sélection automatique du compte** —— souris et clavier simulés choisissent votre compte dans le menu natif (Chrome/Edge, l'autorisation de débogueur est déclarée à l'installation). Avec calibration par relecture : l'identifiant choisi est vérifié, et la position suivante est essayée si l'ordre du menu a changé.
 - **Pro : clic de vérification humaine** —— un clic best-effort sur les cases « Je ne suis pas un robot ». Ne résout jamais les CAPTCHA visuels.
 - **Pro : synchronisation entre appareils** —— les entrées restent identiques entre appareils via le stockage de synchronisation de votre compte navigateur. Entrées uniquement — jamais de mots de passe.
 - **Connexion : c'est vous qui cliquez** —— LoginDock ne soumet jamais le formulaire à votre place.
@@ -54,11 +54,11 @@ Une clé de licence active deux navigateurs. Retirer la licence libère la place
 | `contextMenus` | L'action clic droit « Enregistrer cette page de connexion dans LoginDock » |
 | `scripting` + `activeTab` | Injecter le script d’assistance dans la page que vous enregistrez et dans celle ouverte depuis une entrée |
 | Accès par site (facultatif) | Demandé site par site, à la première ouverture d’une entrée ; jamais d’accès à tous les sites |
-| `debugger` (facultative) | La sélection auto et le clic de vérification Pro exigent de vrais événements d'entrée ; demandée uniquement à l'activation de ces fonctions. Une brève bannière « débogage » apparaît pendant l'exécution. Chrome/Edge uniquement. |
+| `debugger` | La sélection auto et le clic de vérification Pro exigent de vrais événements d'entrée, que seule l'interface de débogage du navigateur fournit. Déclarée à l'installation ; attachée à un seul onglet pendant la sélection puis détachée aussitôt, avec une brève bannière « débogage » entre-temps. Chrome/Edge uniquement. |
 
 ## Navigateurs pris en charge
 
-Chrome et Edge (Manifest V3, Chrome 116+). Support Firefox prévu ; les fonctions facultatives de débogueur sont Chromium-only par conception.
+Chrome et Edge (Manifest V3, Chrome 116+). Support Firefox prévu ; les fonctions de débogueur sont Chromium-only par conception.
 
 ## Développement
 

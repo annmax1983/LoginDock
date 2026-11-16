@@ -11,7 +11,7 @@ Ein Lesezeichen-Manager für Login-Seiten. Speichern Sie jede Anmeldeseite mit e
 - **Schnellöffnen über die Adressleiste** —— `ld` + Leertaste in der Adressleiste, dann ein Seitenname.
 - **Geöffneten Tab wiederverwenden** —— optional: Beim Öffnen eines Eintrags wird sein vorhandener Tab neu geladen statt ein neuer geöffnet.
 - **Export / Import** —— Einträge als JSON sichern und in jedem Browser wiederherstellen (kostenlos).
-- **Pro: Konto automatisch wählen** —— simulierte Maus & Tastatur wählen Ihr Konto aus dem nativen Dropdown (Chrome/Edge, optionale Debugger-Berechtigung). Mit Rücklese-Kalibrierung: der gewählte Benutzername wird geprüft; hat sich die Dropdown-Reihenfolge verschoben, wird die nächste Position versucht.
+- **Pro: Konto automatisch wählen** —— simulierte Maus & Tastatur wählen Ihr Konto aus dem nativen Dropdown (Chrome/Edge, Debugger-Berechtigung wird bei der Installation deklariert). Mit Rücklese-Kalibrierung: der gewählte Benutzername wird geprüft; hat sich die Dropdown-Reihenfolge verschoben, wird die nächste Position versucht.
 - **Pro: Mensch-Verifizierungs-Klick** —— ein bestmöglicher Klick auf „Ich bin kein Roboter“-Checkboxen. Bild-CAPTCHAs werden nie gelöst.
 - **Pro: Geräteübergreifende Synchronisierung** —— Einträge bleiben über den Sync-Speicher Ihres Browserkontos zwischen Geräten gleich. Nur Einträge – nie Passwörter.
 - **Anmelden klicken immer Sie** —— LoginDock sendet das Login-Formular niemals für Sie ab.
@@ -54,11 +54,11 @@ Ein Lizenzschlüssel aktiviert zwei Browser. Das Entfernen der Lizenz gibt den P
 | `contextMenus` | Rechtsklick-Aktion „Diese Login-Seite in LoginDock speichern“ |
 | `scripting` + `activeTab` | Hilfsskript in die Seite injizieren, die du gerade speicherst, und in die aus einem Eintrag geöffnete |
 | Seitenzugriff pro Site (optional) | Wird beim ersten Öffnen eines Eintrags auf dieser Site einzeln angefragt — kein Zugriff auf alle Websites |
-| `debugger` (optional) | Pro-Autoauswahl/Verifizierungs-Klick benötigen echte Eingabeereignisse; wird nur bei Aktivierung dieser Funktionen angefragt. Während der Ausführung erscheint kurz ein „Debugging“-Banner. Nur Chrome/Edge. |
+| `debugger` | Pro-Autoauswahl/Verifizierungs-Klick brauchen echte Eingabeereignisse, die nur die Debugger-Schnittstelle des Browsers liefert. Bei der Installation deklariert; nur während einer Auswahl an einen Tab gebunden und danach sofort gelöst, in der Zeit erscheint kurz ein „Debugging“-Banner. Nur Chrome/Edge. |
 
 ## Unterstützte Browser
 
-Chrome und Edge (Manifest V3, Chrome 116+). Firefox-Unterstützung ist geplant; die optionalen Debugger-Funktionen sind bewusst Chromium-only.
+Chrome und Edge (Manifest V3, Chrome 116+). Firefox-Unterstützung ist geplant; die debugger-gestützten Funktionen sind bewusst Chromium-only.
 
 ## Entwicklung
 
