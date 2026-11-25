@@ -1,76 +1,96 @@
-# LoginDock - Páginas de inicio en un clic
+# LoginDock - Gestor de accesos multicuenta
 
 [English](../README.md) | [中文](README_zh.md) | Español | [Deutsch](README_de.md) | [日本語](README_ja.md) | [Français](README_fr.md)
 
-Un gestor de marcadores para páginas de inicio de sesión. Guarda cualquier página de acceso con un clic y, al abrirla, deja que **el gestor de contraseñas del propio navegador** rellene las credenciales. LoginDock nunca ve, almacena ni transmite tus contraseñas.
+Un gestor de marcadores para páginas de inicio que entiende que un sitio suele tener más de una cuenta. Guarda la página una vez, mantén un perfil por cuenta y abre el que elijas con un clic. El nombre de usuario lo escribe LoginDock; **la contraseña la aporta el gestor de contraseñas de tu navegador**. Nunca ve, guarda ni transmite contraseñas.
 
-## Novedades clave
+## Lo más destacado
 
-- **Guardado con un clic** —— captura la página de inicio actual (título, icono, URL) en tu lista de entradas, desde el popup, el menú contextual o con Alt+Shift+D.
-- **Abrir y rellenar** —— al abrir una entrada se enfoca el campo de usuario y aparece el desplegable de contraseñas guardadas del navegador; los sitios con una sola cuenta suelen autocompletarse al cargar.
-- **Apertura rápida desde la barra de direcciones** —— escribe `ld` + espacio y luego el nombre del sitio.
-- **Reutilizar pestaña abierta** —— opcional: al abrir una entrada se recarga su pestaña existente en lugar de abrir una nueva.
-- **Exportar / importar** —— copia tus entradas como JSON y restáuralas en cualquier navegador (gratis).
-- **Pro: selección automática de cuenta** —— ratón y teclado simulados eligen tu cuenta del desplegable nativo (Chrome/Edge, el permiso de depurador se declara al instalar). Con calibración por relectura: verifica el usuario elegido y prueba la siguiente posición si el orden del desplegable cambió.
-- **Pro: clic de verificación humana** —— un clic de mejor esfuerzo en casillas tipo «No soy un robot». Nunca resuelve CAPTCHAs de imagen.
-- **Pro: sincronización entre dispositivos** —— las entradas se mantienen iguales entre dispositivos mediante el almacenamiento de sincronización de tu cuenta del navegador. Solo entradas, nunca contraseñas.
-- **Iniciar sesión lo pulsas tú** —— LoginDock nunca envía el formulario por ti.
-- **Memoria de cuenta** —— recuerda el último usuario rellenado en cada entrada.
+- **Un acceso, varios perfiles** — una entrada de GitHub puede tener *Personal*, *Trabajo* y *Cliente* a la vez. Al pulsar una entrada con varios perfiles, se pregunta cuál abrir; un clic después el usuario ya está en el campo.
+- **Guardar con un clic** — captura la página actual desde el popup, el menú contextual o con `Alt+Shift+D`. Si vuelves a guardar la misma página con otra cuenta en pantalla, esa cuenta pasa a ser un perfil nuevo.
+- **Abrir y rellenar** — al abrir un perfil se escribe su usuario en el campo de cuenta y se enfoca, así también aparece el desplegable de contraseñas guardadas. Los campos de contraseña nunca se escriben y el formulario nunca se envía por ti.
+- **Apertura rápida desde la barra** — escribe `ld` + espacio y luego el nombre del sitio o del perfil.
+- **Reutilizar pestañas abiertas** — opcional: abrir una entrada recarga su pestaña existente en lugar de crear otra.
+- **Exportar / importar** — exportación JSON; importación desde JSON, CSV (`url, username, label`), una lista de URL o un archivo HTML de marcadores.
+- **Pro: hasta 2.000 accesos y 50 perfiles cada uno** — mucho más que los 5 × 1 gratuitos, además de importación masiva sin los límites gratuitos, selección automática de la cuenta en la lista de contraseñas del navegador, un clic en «No soy un robot» y sincronización entre dispositivos.
+- **Pro: sincronización entre dispositivos** — accesos y perfiles se mantienen al día mediante el almacenamiento de sincronización de tu cuenta del navegador. Solo nombres, nunca contraseñas, y los borrados se propagan en lugar de volver.
+- **El botón de iniciar sesión lo pulsas siempre tú.**
 
 ## Gratis vs Pro
 
 | | Gratis | Pro |
 |---|---|---|
-| Entradas guardadas | 5 | Ilimitadas |
-| Abrir + autocompletado nativo | ✅ | ✅ |
-| Barra de direcciones / menú contextual / reutilizar pestaña | ✅ | ✅ |
-| Exportación e importación JSON | ✅ | ✅ |
-| Selección automática de cuenta (con calibración) | — | ✅ |
-| Clic en casilla de verificación | — | ✅ |
-| Sincronización de entradas entre dispositivos | — | ✅ |
+| Accesos guardados | 5 | Hasta 2.000 |
+| Perfiles por acceso | 1 | Hasta 50 |
+| Abrir + autocompletado nativo del navegador | ✅ | ✅ |
+| Barra de direcciones, guardar con clic derecho, reutilizar pestaña | ✅ | ✅ |
+| Exportación JSON | ✅ | ✅ |
+| Selección automática en la lista de contraseñas | — | ✅ |
+| Un clic en «No soy un robot» | — | ✅ |
+| Importación | Hasta el límite gratuito | Masiva, hasta los mismos topes |
+| Sincronización entre dispositivos (accesos + perfiles) | — | ✅ |
 
-Una clave de licencia activa dos navegadores. Quitar la licencia libera la plaza. La validación se limita a ~cada 2 horas y funciona sin conexión con la licencia en caché; un fallo de validación nunca bloquea funciones.
+La versión gratuita es una herramienta real, no una prueba: cinco accesos con una cuenta cada uno siguen siendo gratis para siempre y tus datos siempre se pueden exportar. Una clave activa dos navegadores; quitarla libera la plaza. La validación se limita a unas 2 horas y funciona sin conexión con la licencia en caché. Solo un rechazo explícito del servidor de licencias (401/403) retira Pro: un fallo de red o del servidor nunca te deja fuera de tus propios datos.
 
 ## Cómo funciona
 
-1. Abre una página de inicio y pulsa **Guardar página de inicio actual** en el popup.
-2. Más tarde, pulsa la entrada. LoginDock abre la página y enfoca el campo de acceso.
-3. El gestor de contraseñas del navegador ofrece tus cuentas guardadas (o las rellena automáticamente).
-4. Con la selección automática Pro activada, LoginDock elige la cuenta en la posición que configuraste (editar entrada → posición de la cuenta), relee el usuario rellenado y prueba la siguiente posición si no coincide con la cuenta recordada.
-5. Revisa los campos rellenados y pulsa **Iniciar sesión** tú mismo.
+1. Abre una página de inicio y pulsa **Guardar la página actual** (o clic derecho → guardar, o `Alt+Shift+D`).
+2. La primera vez que abras una entrada de un sitio, LoginDock pide acceso solo a ese sitio. Después la página se abre y el campo de cuenta queda enfocado.
+3. LoginDock escribe el usuario del perfil elegido; el gestor de contraseñas del navegador ofrece la contraseña guardada correspondiente.
+4. Revisa los campos y pulsa **Iniciar sesión** tú mismo.
 
 ## Privacidad
 
-- Las contraseñas permanecen en el gestor del navegador. LoginDock solo lee de vuelta el **usuario** (para recordar tu última cuenta) y si el rellenado tuvo éxito.
-- Entradas y ajustes viven en `chrome.storage.local`. Sin analíticas ni telemetría.
-- La sincronización Pro opcional sube **solo entradas** (título, URL, icono, usuario recordado) al almacenamiento de sincronización de tu cuenta del navegador: el mismo canal que Chrome/Edge usan para los marcadores. Las contraseñas nunca entran en el almacenamiento, así que nunca se sincronizan. Al desactivar la sincronización se elimina la copia en la nube.
-- Solo hay peticiones de red para activar/validar la licencia contra `api.annmax1983.com`.
+- Las contraseñas se quedan en el gestor de contraseñas del navegador. LoginDock solo escribe el **nombre de usuario** del perfil que elijas e informa si el campo se rellenó. Nunca lee, guarda ni teclea una contraseña, y solo controla el navegador mediante el depurador durante los segundos de la selección Pro, con eventos reales de ratón y teclado y nunca en el campo de contraseña.
+- Los accesos y los ajustes viven en `chrome.storage.local`. Sin analítica, sin telemetría.
+- Un campo de «contraseña al descubierto» (un `type=text` cuyo nombre menciona `password`) se trata como campo de contraseña, nunca como campo de cuenta, así que no se puede capturar por error.
+- Las URL se normalizan antes de guardarse: se eliminan las credenciales `user:pass@`, los parámetros de sesión o token y los anclajes. Los fragmentos de ruta de SPA como `#/login` se conservan, porque ahí está la página de inicio.
+- La sincronización Pro opcional sube **solo accesos y perfiles** (título, URL, icono, etiquetas y usuarios de las cuentas) mediante el almacenamiento de sincronización de tu cuenta del navegador, el mismo canal que Chrome/Edge usan para los marcadores. Las contraseñas nunca entran en el almacenamiento, así que nunca se sincronizan. Apagar la sincronización solo la detiene y deja la copia en la nube intacta; **Eliminar la copia en la nube** la borra explícitamente.
+- Las peticiones de red solo existen para activar y validar la licencia contra `api.annmax1983.com`.
 
 ## Permisos
 
-| Permiso | Motivo |
+| Permiso | Para qué |
 |---|---|
-| `storage` | Guardar entradas, ajustes y estado de licencia localmente; la sincronización Pro usa el almacenamiento de sincronización del navegador |
-| `contextMenus` | La acción «Guardar esta página de inicio en LoginDock» del menú contextual |
-| `scripting` + `activeTab` | Inyectar el script de ayuda en la página que guardas y en la que abres desde una entrada |
-| Acceso por sitio (opcional) | Se pide para un sitio cada vez, la primera vez que abres una entrada ahí; nunca hay acceso a todos los sitios |
-| `debugger` | La selección automática y el clic de verificación Pro necesitan eventos de entrada reales, que solo entrega la interfaz de depuración del navegador. Se declara al instalar; solo se conecta a una pestaña durante la selección y se desconecta al terminar, con un breve aviso de «depuración» mientras tanto. Solo Chrome/Edge. |
+| `storage` | Accesos, perfiles, ajustes y estado de licencia en local; la sincronización Pro usa el almacenamiento de sincronización del navegador |
+| `contextMenus` | La acción «Guardar esta página de inicio» del clic derecho |
+| `scripting` + `activeTab` | Inyectar el script de ayuda en la página que guardas y en una página abierta desde una entrada |
+| `debugger` (Pro) | Abrir la lista de contraseñas del navegador, pulsar teclas reales y marcar la casilla de robot; solo conectado durante la selección |
+| Acceso **por sitio** (opcional) | Se pide origen por origen la primera vez que abres una entrada de ese sitio — nunca hay acceso global a todos los sitios web |
+
+Sin `tabs`, sin `<all_urls>`. `debugger` está declarado, pero solo se conecta durante los segundos de la selección Pro y se desconecta al instante. Tampoco hay script de contenido declarativo: no se ejecuta nada en una página hasta que guardas una de sus URL o abres una entrada que apunte allí.
 
 ## Navegadores compatibles
 
-Chrome y Edge (Manifest V3, Chrome 116+). Soporte para Firefox previsto; las funciones de depurador son solo Chromium por diseño.
+Chrome y Edge (Manifest V3, Chrome 116+), además de una compilación aparte para Firefox (140+) en Firefox Add-ons. Ambas usan el mismo formato de entradas, así que una exportación JSON de una se importa en la otra. Las dos funciones que dependen de la entrada de confianza de Chrome — seleccionar la cuenta automáticamente y el clic en la casilla de verificación — solo existen en Chrome/Edge; en Firefox eliges la cuenta en el desplegable del propio navegador.
 
 ## Desarrollo
 
 ```bash
-npm install        # solo desarrollo: terser
-npm test           # node --test (lógica + mocks de la capa de mensajes)
-npm run build      # minificar + zip → publish/logindock-v{version}.zip
+npm install        # solo dependencia de desarrollo: terser
+npm test           # node --test (funciones puras + mocks de la capa de mensajes)
+npm run build      # minificar + comprimir → publish/logindock-v{version}.zip
+npm run icons      # regenerar icons/*.png (y assets/icon-master.png)
 ```
 
-Carga la raíz del repositorio como extensión descomprimida (`chrome://extensions` → modo desarrollador) para probarla.
+Carga la raíz del repositorio como extensión sin empaquetar en `chrome://extensions` con el modo de desarrollador activado.
+
+## Formato de almacenamiento
+
+Las entradas se guardan en `ld_entries` con esquema v2:
+
+```js
+{
+  id, url, title, favicon,
+  accounts: [{ id, username, label, slot, added, lastUsed, updatedAt, deletedAt }],
+  defaultAccountId, added, updatedAt, lastUsed, deletedAt
+}
+```
+
+Los registros v1 (`username` + `accountIndex` en la entrada) se migran en la primera lectura a una entrada con un solo perfil, así que una actualización nunca pierde un nombre recordado. Los borrados son lápidas (`deletedAt`) que se conservan 90 días para que se propaguen por la sincronización en lugar de ser resubidos por otro dispositivo.
 
 ## Enlaces
 
 - Sitio web: https://annmax1983.com
+- Código fuente: https://gitee.com/annmax1983/LoginDock
 - Licencia y precios: https://annmax1983.com/checkout?plugin=logindock

@@ -1,76 +1,96 @@
-# LoginDock - Pages de connexion en un clic
+# LoginDock - Gestionnaire de connexions multi-comptes
 
 [English](../README.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md) | Français
 
-Un gestionnaire de favoris pour pages de connexion. Enregistrez n'importe quelle page de connexion en un clic et, à l'ouverture, laissez **le gestionnaire de mots de passe du navigateur** remplir les identifiants. LoginDock ne voit, ne stocke et ne transmet jamais vos mots de passe.
+Un gestionnaire de favoris pour les pages de connexion, qui sait qu’un site signifie souvent plusieurs comptes. Enregistrez la page une fois, gardez un profil par compte et ouvrez celui que vous voulez d’un clic. L’identifiant est saisi par LoginDock ; **le mot de passe est fourni par le gestionnaire de mots de passe de votre navigateur**. LoginDock ne voit, ne stocke et ne transmet jamais de mots de passe.
 
-## Points forts
+## Points clés
 
-- **Enregistrement en un clic** —— capture la page de connexion actuelle (titre, icône, URL) dans votre liste d'entrées, depuis le popup, le menu clic droit ou avec Alt+Shift+D.
-- **Ouvrir et remplir** —— à l'ouverture d'une entrée, le champ identifiant reçoit le focus et le menu des mots de passe enregistrés du navigateur apparaît ; les sites à compte unique se remplissent généralement au chargement.
-- **Ouverture rapide via la barre d'adresse** —— tapez `ld` + espace, puis un nom de site.
-- **Réutiliser l'onglet ouvert** —— facultatif : à l'ouverture d'une entrée, son onglet existant est rechargé au lieu d'en ouvrir un nouveau.
-- **Export / import** —— sauvegardez vos entrées en JSON et restaurez-les sur n'importe quel navigateur (gratuit).
-- **Pro : sélection automatique du compte** —— souris et clavier simulés choisissent votre compte dans le menu natif (Chrome/Edge, l'autorisation de débogueur est déclarée à l'installation). Avec calibration par relecture : l'identifiant choisi est vérifié, et la position suivante est essayée si l'ordre du menu a changé.
-- **Pro : clic de vérification humaine** —— un clic best-effort sur les cases « Je ne suis pas un robot ». Ne résout jamais les CAPTCHA visuels.
-- **Pro : synchronisation entre appareils** —— les entrées restent identiques entre appareils via le stockage de synchronisation de votre compte navigateur. Entrées uniquement — jamais de mots de passe.
-- **Connexion : c'est vous qui cliquez** —— LoginDock ne soumet jamais le formulaire à votre place.
-- **Mémoire de compte** —— retient le dernier identifiant rempli pour chaque entrée.
+- **Une connexion, plusieurs profils** — une entrée GitHub peut contenir *Personnel*, *Travail* et *Client* côte à côte. Cliquer sur une entrée à plusieurs profils demande lequel ouvrir ; un clic plus tard, l’identifiant est dans le champ.
+- **Enregistrement en un clic** — capturez la page de connexion depuis le popup, le menu contextuel ou avec `Alt+Shift+D`. Réenregistrer la même page alors qu’un autre compte est affiché crée ce compte comme nouveau profil.
+- **Ouvrir et remplir** — ouvrir un profil écrit son identifiant dans le champ de compte et le focalise, pour que le menu des mots de passe enregistrés apparaisse aussi. Les champs de mot de passe ne sont jamais remplis, et le formulaire n’est jamais soumis à votre place.
+- **Ouverture rapide depuis la barre d’adresse** — tapez `ld` + espace, puis un nom de site ou de profil.
+- **Réutiliser les onglets ouverts** — facultatif : ouvrir une entrée recharge son onglet existant au lieu d’en créer un nouveau.
+- **Export / import** — export JSON ; import depuis JSON, CSV (`url, username, label`), une liste d’URL ou un fichier HTML de favoris.
+- **Pro : jusqu’à 2 000 connexions, 50 profils chacune** — bien au-delà des 5 × 1 gratuites, plus un import en masse affranchi des limites gratuites, la sélection automatique du compte dans la liste de mots de passe du navigateur, un clic sur « Je ne suis pas un robot » et la synchronisation entre appareils.
+- **Pro : synchronisation entre appareils** — connexions et profils restent alignés via le stockage de synchronisation de votre compte navigateur. Des noms seulement, jamais de mots de passe, et les suppressions se propagent au lieu de revenir.
+- **C’est toujours vous qui cliquez sur Se connecter.**
 
 ## Gratuit vs Pro
 
 | | Gratuit | Pro |
 |---|---|---|
-| Entrées enregistrées | 5 | Illimitées |
-| Ouverture + remplissage natif | ✅ | ✅ |
-| Barre d'adresse / clic droit / réutilisation d'onglet | ✅ | ✅ |
-| Export & import JSON | ✅ | ✅ |
-| Sélection automatique du compte (avec calibration) | — | ✅ |
-| Clic sur la case de vérification | — | ✅ |
-| Synchronisation des entrées entre appareils | — | ✅ |
+| Connexions enregistrées | 5 | Jusqu’à 2 000 |
+| Profils par connexion | 1 | Jusqu’à 50 |
+| Ouverture + remplissage natif du navigateur | ✅ | ✅ |
+| Barre d’adresse, enregistrement par clic droit, réutilisation d’onglet | ✅ | ✅ |
+| Export JSON | ✅ | ✅ |
+| Sélection automatique dans la liste de mots de passe | — | ✅ |
+| Un clic sur « Je ne suis pas un robot » | — | ✅ |
+| Import | Dans la limite gratuite | En masse, jusqu’aux mêmes plafonds |
+| Synchronisation entre appareils (connexions + profils) | — | ✅ |
 
-Une clé de licence active deux navigateurs. Retirer la licence libère la place. La validation est limitée à ~toutes les 2 heures et fonctionne hors ligne avec la licence en cache ; un échec de validation ne verrouille jamais les fonctions.
+La version gratuite est un vrai outil, pas un essai : cinq connexions avec un compte chacune restent gratuites pour toujours, et vos données sont toujours exportables. Une clé active deux navigateurs ; la retirer libère la place. La validation est limitée à ~toutes les 2 heures et fonctionne hors ligne avec la licence en cache. Seul un refus explicite du serveur de licences (401/403) retire Pro : une panne réseau ou une erreur serveur ne vous enferme jamais hors de vos propres données.
 
-## Fonctionnement
+## Comment ça marche
 
-1. Ouvrez une page de connexion et cliquez sur **Enregistrer la page de connexion** dans le popup.
-2. Plus tard, cliquez sur l'entrée. LoginDock ouvre la page et place le focus sur le champ de connexion.
-3. Le gestionnaire de mots de passe du navigateur propose vos comptes enregistrés (ou les remplit automatiquement).
-4. Avec la sélection auto Pro activée, LoginDock choisit le compte à la position configurée (modifier l'entrée → position du compte), relit l'identifiant rempli et essaie la position suivante s'il ne correspond pas au compte mémorisé.
-5. Vérifiez les champs remplis et cliquez vous-même sur **Connexion**.
+1. Ouvrez une page de connexion et cliquez sur **Enregistrer la page de connexion actuelle** (ou clic droit → enregistrer, ou `Alt+Shift+D`).
+2. La première fois que vous ouvrez une entrée d’un site, LoginDock demande l’accès à ce seul site. Ensuite la page s’ouvre et le champ de compte est focalisé.
+3. LoginDock saisit l’identifiant du profil choisi ; le gestionnaire de mots de passe du navigateur propose le mot de passe enregistré correspondant.
+4. Vérifiez les champs et cliquez vous-même sur **Se connecter**.
 
 ## Confidentialité
 
-- Les mots de passe restent dans le gestionnaire du navigateur. LoginDock ne relit que l'**identifiant** (pour mémoriser votre dernier compte) et le succès du remplissage.
-- Entrées et paramètres vivent dans `chrome.storage.local`. Aucune analyse, aucune télémétrie.
-- La synchronisation Pro facultative ne téléverse que **les entrées** (titre, URL, icône, identifiant mémorisé) via le stockage de synchronisation de votre compte navigateur — le même canal que Chrome/Edge utilisent pour les favoris. Les mots de passe n'entrent jamais dans le stockage, donc ne sont jamais synchronisés. Désactiver la synchronisation supprime la copie dans le cloud.
-- Seules requêtes réseau : activation/validation de licence vers `api.annmax1983.com`.
+- Les mots de passe restent dans le gestionnaire de mots de passe du navigateur. LoginDock n’écrit que l’**identifiant** du profil choisi et indique si le champ a été rempli. Il ne lit, ne stocke et ne saisit aucun mot de passe, et ne pilote le navigateur via le débogueur que pendant les secondes de la sélection Pro, avec de vrais événements souris et clavier, jamais sur le champ du mot de passe.
+- Les connexions et les réglages vivent dans `chrome.storage.local`. Aucune analyse, aucune télémétrie.
+- Un champ de « mot de passe révélé » (un `type=text` dont le nom contient `password`) est traité comme un champ de mot de passe, jamais comme un champ de compte : il ne peut donc pas être capturé par erreur.
+- Les URL sont normalisées avant stockage : les identifiants `user:pass@`, les paramètres de session ou de jeton et les ancres sont retirés. Les fragments de route SPA comme `#/login` sont conservés, car c’est là que se trouve la page de connexion.
+- La synchronisation Pro facultative n’envoie **que les connexions et les profils** (titre, URL, icône, libellés et identifiants des comptes) via le stockage de synchronisation de votre compte navigateur, le même canal que Chrome/Edge utilisent pour les favoris. Les mots de passe n’entrent jamais dans le stockage, donc ils ne sont jamais synchronisés. Désactiver la synchronisation l’arrête et laisse la copie cloud intacte ; **Supprimer la copie cloud** la retire explicitement.
+- Les requêtes réseau servent uniquement à l’activation et à la validation de la licence auprès de `api.annmax1983.com`.
 
 ## Autorisations
 
-| Autorisation | Raison |
+| Autorisation | Pourquoi |
 |---|---|
-| `storage` | Enregistrer entrées, paramètres et état de licence localement ; la synchronisation Pro utilise le stockage de synchronisation du navigateur |
-| `contextMenus` | L'action clic droit « Enregistrer cette page de connexion dans LoginDock » |
-| `scripting` + `activeTab` | Injecter le script d’assistance dans la page que vous enregistrez et dans celle ouverte depuis une entrée |
-| Accès par site (facultatif) | Demandé site par site, à la première ouverture d’une entrée ; jamais d’accès à tous les sites |
-| `debugger` | La sélection auto et le clic de vérification Pro exigent de vrais événements d'entrée, que seule l'interface de débogage du navigateur fournit. Déclarée à l'installation ; attachée à un seul onglet pendant la sélection puis détachée aussitôt, avec une brève bannière « débogage » entre-temps. Chrome/Edge uniquement. |
+| `storage` | Connexions, profils, réglages et état de licence en local ; la synchronisation Pro utilise le stockage de synchronisation du navigateur |
+| `contextMenus` | L’action « Enregistrer cette page de connexion » du clic droit |
+| `scripting` + `activeTab` | Injecter le script d’aide dans la page que vous enregistrez et dans une page ouverte depuis une entrée |
+| `debugger` (Pro) | Ouvrir la liste de mots de passe du navigateur, envoyer de vraies touches et cocher la case robot ; connecté uniquement pendant la sélection, puis coupé aussitôt |
+| Accès **par site** (facultatif) | Demandé origine par origine la première fois que vous ouvrez une entrée de ce site — jamais d’accès global à tous les sites |
+
+Pas de `tabs`, pas de `<all_urls>`. `debugger` est déclaré, mais ne se connecte que pendant les secondes de la sélection Pro, puis se déconnecte aussitôt. Pas de content script déclaratif non plus : rien ne s’exécute sur une page avant que vous n’enregistriez une de ses URL ou n’ouvriez une entrée qui y mène.
 
 ## Navigateurs pris en charge
 
-Chrome et Edge (Manifest V3, Chrome 116+). Support Firefox prévu ; les fonctions de débogueur sont Chromium-only par conception.
+Chrome et Edge (Manifest V3, Chrome 116+), plus une version Firefox distincte (140+) sur Firefox Add-ons. Les deux partagent le même format d’entrées : un export JSON de l’une s’importe dans l’autre. Les deux fonctions qui reposent sur les entrées de confiance de Chrome — sélection automatique du compte et clic sur la case de vérification — n’existent que sur Chrome/Edge ; sous Firefox, vous choisissez le compte dans la liste du navigateur.
 
 ## Développement
 
 ```bash
-npm install        # dev uniquement : terser
-npm test           # node --test (logique + mocks de la couche messages)
-npm run build      # minification + zip → publish/logindock-v{version}.zip
+npm install        # dépendance de développement uniquement : terser
+npm test           # node --test (fonctions pures + mocks de la couche messages)
+npm run build      # minifier + zipper → publish/logindock-v{version}.zip
+npm run icons      # régénérer icons/*.png (et assets/icon-master.png)
 ```
 
-Chargez la racine du dépôt comme extension non empaquetée (`chrome://extensions` → mode développeur) pour l'essayer.
+Chargez la racine du dépôt comme extension non empaquetée dans `chrome://extensions` avec le mode développeur activé.
+
+## Format de stockage
+
+Les entrées sont stockées sous `ld_entries` en schéma v2 :
+
+```js
+{
+  id, url, title, favicon,
+  accounts: [{ id, username, label, slot, added, lastUsed, updatedAt, deletedAt }],
+  defaultAccountId, added, updatedAt, lastUsed, deletedAt
+}
+```
+
+Les enregistrements v1 (`username` + `accountIndex` sur l’entrée) sont migrés à la première lecture vers une entrée à un seul profil, pour qu’une mise à jour ne perde jamais un identifiant mémorisé. Les suppressions sont des pierres tombales (`deletedAt`) conservées 90 jours afin de se propager par la synchronisation au lieu d’être renvoyées par un autre appareil.
 
 ## Liens
 
 - Site : https://annmax1983.com
+- Code source : https://gitee.com/annmax1983/LoginDock
 - Licence et tarifs : https://annmax1983.com/checkout?plugin=logindock
