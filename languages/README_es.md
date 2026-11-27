@@ -8,6 +8,7 @@ Un gestor de marcadores para páginas de inicio que entiende que un sitio suele 
 
 - **Un acceso, varios perfiles** — una entrada de GitHub puede tener *Personal*, *Trabajo* y *Cliente* a la vez. Al pulsar una entrada con varios perfiles, se pregunta cuál abrir; un clic después el usuario ya está en el campo.
 - **Guardar con un clic** — captura la página actual desde el popup, el menú contextual o con `Alt+Shift+D`. Si vuelves a guardar la misma página con otra cuenta en pantalla, esa cuenta pasa a ser un perfil nuevo.
+- **El panel muestra solo este sitio** — al abrirlo solo aparecen los accesos guardados para ese sitio, así una lista larga nunca entierra el que buscas. La fila de totales de abajo (p. ej. *6 accesos · 9 perfiles de cuenta*) abre **Todos los accesos**, donde buscas, renombras y editas cuentas.
 - **Abrir y rellenar** — al abrir un perfil se escribe su usuario en el campo de cuenta y se enfoca, así también aparece el desplegable de contraseñas guardadas. Los campos de contraseña nunca se escriben y el formulario nunca se envía por ti.
 - **Apertura rápida desde la barra** — escribe `ld` + espacio y luego el nombre del sitio o del perfil.
 - **Reutilizar pestañas abiertas** — opcional: abrir una entrada recarga su pestaña existente en lugar de crear otra.
@@ -30,12 +31,12 @@ Un gestor de marcadores para páginas de inicio que entiende que un sitio suele 
 | Importación | Hasta el límite gratuito | Masiva, hasta los mismos topes |
 | Sincronización entre dispositivos (accesos + perfiles) | — | ✅ |
 
-La versión gratuita es una herramienta real, no una prueba: cinco accesos con una cuenta cada uno siguen siendo gratis para siempre y tus datos siempre se pueden exportar. Una clave activa dos navegadores; quitarla libera la plaza. La validación se limita a unas 2 horas y funciona sin conexión con la licencia en caché. Solo un rechazo explícito del servidor de licencias (401/403) retira Pro: un fallo de red o del servidor nunca te deja fuera de tus propios datos.
+La versión gratuita es una herramienta real, no una prueba: cinco accesos con una cuenta cada uno siguen siendo gratis y tus datos siempre se pueden exportar. Una clave activa dos navegadores; quitarla libera la plaza. La validación se limita a unas 2 horas y funciona sin conexión con la licencia en caché. Solo un rechazo explícito del servidor de licencias (401/403) retira Pro: un fallo de red o del servidor nunca te deja fuera de tus propios datos.
 
 ## Cómo funciona
 
 1. Abre una página de inicio y pulsa **Guardar la página actual** (o clic derecho → guardar, o `Alt+Shift+D`).
-2. La primera vez que abras una entrada de un sitio, LoginDock pide acceso solo a ese sitio. Después la página se abre y el campo de cuenta queda enfocado.
+2. Abrir un registro es un solo clic: el acceso a sitios se concede al instalar, así que ninguna ventana de permisos se interpone. Después la página se abre y el campo de cuenta queda enfocado.
 3. LoginDock escribe el usuario del perfil elegido; el gestor de contraseñas del navegador ofrece la contraseña guardada correspondiente.
 4. Revisa los campos y pulsa **Iniciar sesión** tú mismo.
 
@@ -56,9 +57,9 @@ La versión gratuita es una herramienta real, no una prueba: cinco accesos con u
 | `contextMenus` | La acción «Guardar esta página de inicio» del clic derecho |
 | `scripting` + `activeTab` | Inyectar el script de ayuda en la página que guardas y en una página abierta desde una entrada |
 | `debugger` (Pro) | Abrir la lista de contraseñas del navegador, pulsar teclas reales y marcar la casilla de robot; solo conectado durante la selección |
-| Acceso **por sitio** (opcional) | Se pide origen por origen la primera vez que abres una entrada de ese sitio — nunca hay acceso global a todos los sitios web |
+| Acceso a páginas (concedido al instalar) | Concedido al instalar para que un clic nunca pregunte; restringible por sitio en `chrome://extensions` cuando quieras |
 
-Sin `tabs`, sin `<all_urls>`. `debugger` está declarado, pero solo se conecta durante los segundos de la selección Pro y se desconecta al instante. Tampoco hay script de contenido declarativo: no se ejecuta nada en una página hasta que guardas una de sus URL o abres una entrada que apunte allí.
+Sin permiso `tabs`; el acceso a páginas cubre solo http(s), nunca `file://` ni páginas internas del navegador. `debugger` está declarado, pero solo se conecta durante los segundos de la selección Pro y se desconecta al instante. Tampoco hay script de contenido declarativo: no se ejecuta nada en una página hasta que guardas una de sus URL o abres una entrada que apunte allí.
 
 ## Navegadores compatibles
 

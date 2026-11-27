@@ -8,6 +8,7 @@ Un gestionnaire de favoris pour les pages de connexion, qui sait qu’un site si
 
 - **Une connexion, plusieurs profils** — une entrée GitHub peut contenir *Personnel*, *Travail* et *Client* côte à côte. Cliquer sur une entrée à plusieurs profils demande lequel ouvrir ; un clic plus tard, l’identifiant est dans le champ.
 - **Enregistrement en un clic** — capturez la page de connexion depuis le popup, le menu contextuel ou avec `Alt+Shift+D`. Réenregistrer la même page alors qu’un autre compte est affiché crée ce compte comme nouveau profil.
+- **Le panneau n’affiche que ce site** — il ne liste que les connexions enregistrées pour le site courant : une longue liste ne cache jamais celle que vous cherchez. La ligne de totaux en bas (ex. *6 connexions · 9 profils de compte*) ouvre **Toutes les connexions**, où vous cherchez, renommez et gérez les comptes.
 - **Ouvrir et remplir** — ouvrir un profil écrit son identifiant dans le champ de compte et le focalise, pour que le menu des mots de passe enregistrés apparaisse aussi. Les champs de mot de passe ne sont jamais remplis, et le formulaire n’est jamais soumis à votre place.
 - **Ouverture rapide depuis la barre d’adresse** — tapez `ld` + espace, puis un nom de site ou de profil.
 - **Réutiliser les onglets ouverts** — facultatif : ouvrir une entrée recharge son onglet existant au lieu d’en créer un nouveau.
@@ -30,12 +31,12 @@ Un gestionnaire de favoris pour les pages de connexion, qui sait qu’un site si
 | Import | Dans la limite gratuite | En masse, jusqu’aux mêmes plafonds |
 | Synchronisation entre appareils (connexions + profils) | — | ✅ |
 
-La version gratuite est un vrai outil, pas un essai : cinq connexions avec un compte chacune restent gratuites pour toujours, et vos données sont toujours exportables. Une clé active deux navigateurs ; la retirer libère la place. La validation est limitée à ~toutes les 2 heures et fonctionne hors ligne avec la licence en cache. Seul un refus explicite du serveur de licences (401/403) retire Pro : une panne réseau ou une erreur serveur ne vous enferme jamais hors de vos propres données.
+La version gratuite est un vrai outil, pas un essai : cinq connexions avec un compte chacune restent gratuites, et vos données sont toujours exportables. Une clé active deux navigateurs ; la retirer libère la place. La validation est limitée à ~toutes les 2 heures et fonctionne hors ligne avec la licence en cache. Seul un refus explicite du serveur de licences (401/403) retire Pro : une panne réseau ou une erreur serveur ne vous enferme jamais hors de vos propres données.
 
 ## Comment ça marche
 
 1. Ouvrez une page de connexion et cliquez sur **Enregistrer la page de connexion actuelle** (ou clic droit → enregistrer, ou `Alt+Shift+D`).
-2. La première fois que vous ouvrez une entrée d’un site, LoginDock demande l’accès à ce seul site. Ensuite la page s’ouvre et le champ de compte est focalisé.
+2. Ouvrir une entrée, c’est un clic : l’accès aux sites est accordé à l’installation, donc aucune demande d’autorisation ne s’interpose. Ensuite la page s’ouvre et le champ de compte est focalisé.
 3. LoginDock saisit l’identifiant du profil choisi ; le gestionnaire de mots de passe du navigateur propose le mot de passe enregistré correspondant.
 4. Vérifiez les champs et cliquez vous-même sur **Se connecter**.
 
@@ -56,9 +57,9 @@ La version gratuite est un vrai outil, pas un essai : cinq connexions avec un co
 | `contextMenus` | L’action « Enregistrer cette page de connexion » du clic droit |
 | `scripting` + `activeTab` | Injecter le script d’aide dans la page que vous enregistrez et dans une page ouverte depuis une entrée |
 | `debugger` (Pro) | Ouvrir la liste de mots de passe du navigateur, envoyer de vraies touches et cocher la case robot ; connecté uniquement pendant la sélection, puis coupé aussitôt |
-| Accès **par site** (facultatif) | Demandé origine par origine la première fois que vous ouvrez une entrée de ce site — jamais d’accès global à tous les sites |
+| Accès aux pages (accordé à l’installation) | Accordé à l’installation pour qu’un clic ne demande jamais rien ; restreignable par site dans `chrome://extensions` quand vous voulez |
 
-Pas de `tabs`, pas de `<all_urls>`. `debugger` est déclaré, mais ne se connecte que pendant les secondes de la sélection Pro, puis se déconnecte aussitôt. Pas de content script déclaratif non plus : rien ne s’exécute sur une page avant que vous n’enregistriez une de ses URL ou n’ouvriez une entrée qui y mène.
+Pas d’autorisation `tabs` ; l’accès aux pages couvre uniquement http(s), jamais `file://` ni les pages internes du navigateur. `debugger` est déclaré, mais ne se connecte que pendant les secondes de la sélection Pro, puis se déconnecte aussitôt. Pas de content script déclaratif non plus : rien ne s’exécute sur une page avant que vous n’enregistriez une de ses URL ou n’ouvriez une entrée qui y mène.
 
 ## Navigateurs pris en charge
 

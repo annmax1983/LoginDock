@@ -8,6 +8,7 @@ A bookmark manager for login pages that understands you have more than one accou
 
 - **One login, many profiles** — a GitHub entry can hold *Personal*, *Work* and *Client* side by side. Clicking an entry with several profiles asks which one to open; one click later the username is in the field.
 - **One-click save** — capture the current login page from the popup, the right-click menu or `Alt+Shift+D`. Saving the same page again while a different account is showing adds that account as a new profile.
+- **The popup is about this site only** — it lists the logins saved for the site in the current tab, so a long list never buries the one you need. The totals row at the bottom (*6 logins · 9 account profiles*) opens **All logins**, the page where every entry is searched, renamed and edited.
 - **Open & fill** — opening a profile writes its username into the account field and focuses it, so your browser's saved-password dropdown appears too. Password fields are never written to, and the form is never submitted for you.
 - **Omnibox quick open** — type `ld` + space in the address bar, then a site or account name.
 - **Reuse open tabs** — optional: opening an entry reloads its already-open tab instead of creating a new one.
@@ -30,12 +31,12 @@ A bookmark manager for login pages that understands you have more than one accou
 | Import | Up to the free limits | Bulk, up to the same ceilings |
 | Cross-device sync (logins + profiles) | — | ✅ |
 
-Free is a real tool, not a trial: five logins with one account each stay free forever, and your data is always exportable. One license key activates on two browsers; removing the license frees the slot. Validation is throttled (~every 2 hours) and works offline from the cached license. Only an explicit rejection from the licence server (401/403) revokes Pro — a network failure or a server error never locks you out of your own data.
+Free is a real tool, not a trial: five logins with one account each stay free, and your data is always exportable. One license key activates on two browsers; removing the license frees the slot. Validation is throttled (~every 2 hours) and works offline from the cached license. Only an explicit rejection from the licence server (401/403) revokes Pro — a network failure or a server error never locks you out of your own data.
 
 ## How it works
 
 1. Open a login page and click **Save current login page** (or right-click → save, or `Alt+Shift+D`).
-2. The first time you open an entry on a site, LoginDock asks for access to that site only. The page then opens and the account field is focused.
+2. Opening an entry is a single click: site access is granted at install, so no permission prompt interrupts it. The page opens and the account field is focused.
 3. LoginDock fills the selected profile's username; the browser's password manager offers the matching saved password.
 4. Review the fields and click **Sign in** yourself.
 
@@ -56,9 +57,9 @@ Free is a real tool, not a trial: five logins with one account each stay free fo
 | `contextMenus` | The right-click "Save this login page" action |
 | `scripting` + `activeTab` | Inject the assist script into the page you are saving, and into a page you opened from an entry |
 | `debugger` (Pro) | Open the browser's own password list, press real keys and tick the "not a robot" box. Attached only while a pick runs, then detached at once |
-| Page access **per site** (optional) | Asked for one origin at a time, the first time you open an entry on that site — LoginDock never gets blanket access to every website |
+| Page access (declared at install) | Granted once at install, so opening an entry never asks; narrow it per site or per extension in `chrome://extensions` whenever you like |
 
-No `tabs`, no `<all_urls>`. `debugger` is declared, but it attaches only for the seconds a Pro pick takes and detaches immediately after. There is no declarative content script: nothing runs on a page until you save one of its URLs or open an entry that points there.
+No `tabs` permission, and page access is http(s) only — never `file://` or browser-internal pages. `debugger` is declared, but it attaches only for the seconds a Pro pick takes and detaches immediately after. There is no declarative content script: nothing runs on a page until you save one of its URLs or open an entry that points there.
 
 ## Supported browsers
 

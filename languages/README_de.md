@@ -8,6 +8,7 @@ Ein Lesezeichen-Manager für Login-Seiten, der weiß, dass eine Seite oft mehr a
 
 - **Ein Login, viele Profile** — ein GitHub-Eintrag hält *Privat*, *Arbeit* und *Kunde* nebeneinander. Bei mehreren Profilen fragt der Klick, welches geöffnet werden soll; ein Klick später steht der Benutzername im Feld.
 - **Speichern mit einem Klick** — die aktuelle Login-Seite aus dem Popup, dem Rechtsklick-Menü oder mit `Alt+Shift+D` übernehmen. Wird dieselbe Seite erneut gespeichert, während ein anderes Konto angezeigt wird, entsteht daraus ein neues Profil.
+- **Das Popup zeigt nur diese Website** — beim Öffnen erscheinen nur die dort gespeicherten Logins, eine lange Liste verdeckt also nie den gesuchten Eintrag. Die Summenzeile unten (z. B. *6 Logins · 9 Kontoprofile*) öffnet die Seite **Alle Logins**, auf der du suchst, umbenennst und Konten pflegst.
 - **Öffnen und ausfüllen** — beim Öffnen eines Profils wird sein Benutzername ins Konto-Feld geschrieben und fokussiert, sodass auch das Dropdown gespeicherter Passwörter erscheint. Passwortfelder werden nie beschrieben, und das Formular wird nie für dich abgeschickt.
 - **Adressleisten-Kürzel** — `ld` + Leerzeichen in der Adressleiste, dann ein Seiten- oder Profilname.
 - **Geöffnete Tabs wiederverwenden** — optional: ein bereits offener Tab wird neu geladen statt eines neuen.
@@ -30,12 +31,12 @@ Ein Lesezeichen-Manager für Login-Seiten, der weiß, dass eine Seite oft mehr a
 | Import | Bis zur Free-Grenze | Massenimport, bis zu denselben Grenzen |
 | Geräteübergreifende Sync (Logins + Profile) | — | ✅ |
 
-Free ist ein echtes Werkzeug, keine Testversion: fünf Logins mit je einem Konto bleiben dauerhaft kostenlos, und deine Daten sind immer exportierbar. Ein Lizenzschlüssel aktiviert zwei Browser; Entfernen gibt den Platz wieder frei. Die Prüfung ist auf etwa alle zwei Stunden gedrosselt und funktioniert offline aus dem Cache. Nur eine ausdrückliche Ablehnung des Lizenzservers (401/403) entzieht Pro — ein Netzwerk- oder Serverfehler sperrt dich nie aus deinen eigenen Daten aus.
+Free ist ein echtes Werkzeug, keine Testversion: fünf Logins mit je einem Konto bleiben kostenlos, und deine Daten sind immer exportierbar. Ein Lizenzschlüssel aktiviert zwei Browser; Entfernen gibt den Platz wieder frei. Die Prüfung ist auf etwa alle zwei Stunden gedrosselt und funktioniert offline aus dem Cache. Nur eine ausdrückliche Ablehnung des Lizenzservers (401/403) entzieht Pro — ein Netzwerk- oder Serverfehler sperrt dich nie aus deinen eigenen Daten aus.
 
 ## So funktioniert es
 
 1. Eine Login-Seite öffnen und **Aktuelle Login-Seite speichern** anklicken (oder Rechtsklick → speichern, oder `Alt+Shift+D`).
-2. Beim ersten Öffnen eines Eintrags auf einer Seite fragt LoginDock nur nach dem Zugriff auf diese eine Seite. Danach öffnet sich die Seite und das Konto-Feld ist fokussiert.
+2. Einen Eintrag öffnen ist ein Klick: Der Website-Zugriff ist bei der Installation erteilt, es kommt also keine Rückfrage dazwischen. Danach öffnet sich die Seite und das Konto-Feld ist fokussiert.
 3. LoginDock trägt den Benutzernamen des gewählten Profils ein; der Passwortmanager des Browsers bietet das passende gespeicherte Passwort an.
 4. Felder prüfen und selbst auf **Anmelden** klicken.
 
@@ -56,9 +57,9 @@ Free ist ein echtes Werkzeug, keine Testversion: fünf Logins mit je einem Konto
 | `contextMenus` | Der Rechtsklick „Diese Login-Seite speichern“ |
 | `scripting` + `activeTab` | Hilfsskript in die Seite injizieren, die du speicherst, und in eine Seite, die du aus einem Eintrag geöffnet hast |
 | `debugger` (Pro) | Die Passwortliste des Browsers öffnen, echte Tasten drücken und das Roboter-Kästchen anklicken; nur während der Auswahl verbunden, danach sofort getrennt |
-| Seitenzugriff **pro Seite** (optional) | Wird beim ersten Öffnen eines Eintrags auf dieser Seite einzeln pro Origin erfragt — pauschalen Zugriff auf alle Websites gibt es nicht |
+| Seitenzugriff (bei Installation erteilt) | Bei der Installation erteilt, damit ein Klick nie nachfragt — jederzeit in `chrome://extensions` pro Website einschränkbar |
 
-Kein `tabs`, kein `<all_urls>`. `debugger` ist deklariert, wird aber nur für die Sekunden der Pro-Auswahl verbunden und sofort wieder getrennt. Es gibt auch kein deklaratives Content-Script: Auf einer Seite läuft nichts, bis du eine ihrer URLs speicherst oder einen Eintrag öffnest, der dorthin zeigt.
+Kein `tabs`-Recht; der Seitenzugriff gilt nur für http(s) — nie für `file://` oder browsereigene Seiten. `debugger` ist deklariert, wird aber nur für die Sekunden der Pro-Auswahl verbunden und sofort wieder getrennt. Es gibt auch kein deklaratives Content-Script: Auf einer Seite läuft nichts, bis du eine ihrer URLs speicherst oder einen Eintrag öffnest, der dorthin zeigt.
 
 ## Unterstützte Browser
 
